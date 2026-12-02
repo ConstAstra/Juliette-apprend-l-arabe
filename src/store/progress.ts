@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { PROFILES_KEY, useProfiles } from './profiles'
+import type { Phrase } from '../data/types'
 
 export const progressKey = (profileId: string) => `jaa-progression-${profileId}`
 
@@ -50,6 +51,8 @@ export interface ProgressData {
   bestRecognition: number
   seenRefs: Record<string, true>
   readTexts: Record<string, true>
+  /** Mots mis en favori, indexés par leur graphie arabe. */
+  favorites: Record<string, Phrase>
   /** Expressions du jour découvertes → date de découverte. */
   seenExpressions: Record<string, string>
   /** Meilleur score par jeu. */
@@ -69,6 +72,7 @@ interface ProgressActions {
   recordRecognition: (score: number) => void
   markRefSeen: (id: string) => void
   markTextRead: (id: string) => void
+  toggleFavorite: (phrase: Phrase) => void
   markExpressionSeen: (id: string) => void
   recordGame: (id: string, score: number) => void
   markHistorySeen: (id: string) => void
@@ -87,6 +91,7 @@ export const INITIAL_PROGRESS: ProgressData = {
   bestRecognition: 0,
   seenRefs: {},
   readTexts: {},
+  favorites: {},
   seenExpressions: {},
   games: {},
   seenHistory: {},
@@ -142,6 +147,12 @@ export const useProgress = create<ProgressData & ProgressActions>()(
         if (get().seenExpressions[id]) return
         set({ seenExpressions: { ...get().seenExpressions, [id]: todayKey() } })
         get().addXp(2)
+      },
+      toggleFavorite: (phrase) => {
+        const favorites = { ...get().favorites }
+        if (favorites[phrase.ar]) delete favorites[phrase.ar]
+        else favorites[phrase.ar] = { ar: phrase.ar, tr: phrase.tr, fr: phrase.fr }
+        set({ favorites })
       },
       markHistorySeen: (id) => {
         if (get().seenHistory[id]) return

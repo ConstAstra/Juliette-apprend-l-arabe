@@ -4,6 +4,7 @@ import { useActiveProfile } from '../store/profiles'
 
 const LINKS = [
   { to: '/vocabulaire', emoji: '📚', title: 'Vocabulaire', text: 'Le vocabulaire spécial de Juliette, le vocabulaire médical et les thèmes généraux' },
+  { to: '/favoris', emoji: '⭐', title: 'Mes mots favoris', text: 'Les mots marqués d’une étoile, partout dans l’application' },
   { to: '/expressions', emoji: '💬', title: 'Le carnet d’expressions', text: 'Les expressions du jour déjà découvertes' },
   { to: '/jeux', emoji: '🎲', title: 'Les jeux', text: 'Racines, formes verbales, dictée à l’oreille, mémo des abysses' },
   { to: '/bibliotheque', emoji: '📜', title: 'La bibliothèque', text: 'Contes, fables, poésie et textes modernes, du A2 au B2' },

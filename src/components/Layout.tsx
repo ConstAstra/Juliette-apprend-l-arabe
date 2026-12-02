@@ -21,7 +21,7 @@ const NAV: { to: string; label: string; Icon: ComponentType<{ className?: string
 ]
 
 // Pages regroupées sous l'onglet « Plus ».
-const UNDER_MORE = ['/vocabulaire', '/fiches', '/test-niveau', '/progres', '/profils', '/avatar', '/bibliotheque', '/histoire', '/jeux', '/expressions']
+const UNDER_MORE = ['/vocabulaire', '/fiches', '/test-niveau', '/progres', '/profils', '/avatar', '/bibliotheque', '/histoire', '/jeux', '/expressions', '/favoris']
 
 export function Layout() {
   const profile = useActiveProfile()
@@ -29,7 +29,11 @@ export function Layout() {
   const activity = useProgress((s) => s.activity)
   const { pathname } = useLocation()
 
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  // Accolades obligatoires : les navigateurs récents font renvoyer une promesse à scrollTo,
+  // que React prendrait pour une fonction de nettoyage et ferait planter la page.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="min-h-dvh pb-[calc(5rem+env(safe-area-inset-bottom))]">

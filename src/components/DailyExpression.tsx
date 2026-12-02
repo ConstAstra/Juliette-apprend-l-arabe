@@ -12,7 +12,9 @@ export function DailyExpression() {
   const markSeen = useProgress((s) => s.markExpressionSeen)
   const collected = useProgress((s) => Object.keys(s.seenExpressions).length)
 
-  useEffect(() => markSeen(expr.id), [expr.id, markSeen])
+  useEffect(() => {
+    markSeen(expr.id)
+  }, [expr.id, markSeen])
 
   return (
     <Ornate>

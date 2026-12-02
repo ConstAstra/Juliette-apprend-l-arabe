@@ -21,7 +21,7 @@ export interface ReviewCard {
 
 const tierStarted = (p: ProgressData, t: Tier) => t.order === 1 || (p.completed[t.id]?.length ?? 0) > 0
 
-/** Vocabulaire des paliers entamés, des thèmes consultés et des glossaires des textes lus. */
+/** Vocabulaire des paliers entamés, des thèmes consultés, des textes lus, des expressions découvertes et des favoris. */
 export function vocabularyCards(p: ProgressData): ReviewCard[] {
   const words = [
     ...TIERS.filter((t) => tierStarted(p, t)).flatMap((t) => t.vocabulary),
@@ -29,7 +29,12 @@ export function vocabularyCards(p: ProgressData): ReviewCard[] {
     ...LIBRARY.filter((t) => p.readTexts[t.id]).flatMap((t) => t.glossary),
     ...EXPRESSIONS.filter((e) => p.seenExpressions[e.id]).map((e) => ({ id: e.id, ar: e.ar, tr: e.tr, fr: e.meaning })),
   ]
-  return words.map((w) => ({ id: w.id, frontAr: w.ar, backFr: w.fr, backTr: w.tr, speak: w.ar }))
+  // Les favoris s'ajoutent, sauf ceux qui figurent déjà dans le paquet.
+  const known = new Set(words.map((w) => w.ar))
+  const favorites = Object.values(p.favorites)
+    .filter((f) => !known.has(f.ar))
+    .map((f) => ({ id: `fav-${f.ar}`, ...f }))
+  return [...words, ...favorites].map((w) => ({ id: w.id, frontAr: w.ar, backFr: w.fr, backTr: w.tr, speak: w.ar }))
 }
 
 /** Questions de grammaire des paliers entamés et cartes des fiches consultées. */

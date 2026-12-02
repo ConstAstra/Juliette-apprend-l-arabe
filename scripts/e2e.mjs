@@ -19,7 +19,8 @@ const { defaultBrowserType: _ignored, ...iphone } = devices['iPhone 13']
 const context = await browser.newContext({ ...iphone, locale: 'fr-FR' })
 const page = await context.newPage()
 const errors = []
-page.on('pageerror', (e) => errors.push(e.message))
+// La pile d'appels (trois lignes) aide à situer l'erreur, surtout avec un build non minifié.
+page.on('pageerror', (e) => errors.push((e.stack ?? e.message).split('\n').slice(0, 4).join('\n    ')))
 page.on('console', (m) => m.type() === 'error' && !/fonts\.g|ERR_|net::/.test(m.text()) && errors.push(m.text()))
 
 let failures = 0
@@ -184,6 +185,23 @@ await step('Vocabulaire spécial de Juliette', async () => {
   await page.getByText('le Capricorne', { exact: true }).waitFor()
   await noHorizontalScroll()
   await shot('34-zodiaque')
+  await go('/vocabulaire/plongee')
+  await page.getByText('le détendeur').waitFor()
+  await page.getByText('Le briefing').waitFor()
+  await page.getByRole('button', { name: 'Ajouter « le détendeur » aux favoris' }).click()
+  await page.getByRole('button', { name: 'Retirer « le détendeur » des favoris' }).waitFor()
+  await go('/vocabulaire/crepes')
+  await page.getByText('le baghrir, crêpe marocaine aux mille trous').waitFor()
+  await go('/vocabulaire/fromage')
+  await page.getByText('la labné (yaourt égoutté)').waitFor()
+  await page.getByRole('button', { name: 'Ajouter « la labné (yaourt égoutté) » aux favoris' }).click()
+  await go('/vocabulaire/velo')
+  await page.getByText('une pédale').waitFor()
+  await go('/favoris')
+  await page.getByText('le détendeur').waitFor()
+  await page.getByText('la labné (yaourt égoutté)').waitFor()
+  await noHorizontalScroll()
+  await shot('35-favoris')
   await go('/vocabulaire/verbes')
   await page.getByText('comprendre', { exact: true }).waitFor()
   await go('/vocabulaire/animaux-marins')

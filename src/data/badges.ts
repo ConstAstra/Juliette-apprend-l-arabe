@@ -46,5 +46,7 @@ export const BADGES: Badge[] = [
   { id: 'stratege', emoji: '♟️', title: 'Stratège', description: 'Ouvrir la fiche des jeux de société.', earned: (p) => !!p.seenThemes['jeux-de-societe'] },
   { id: 'beau-parleur', emoji: '💬', title: 'Belle parleuse', description: 'Découvrir quinze expressions du jour.', earned: (p) => EXPRESSIONS.filter((e) => p.seenExpressions[e.id]).length >= 15 },
   { id: 'astrologue', emoji: '🔭', title: 'Dans les étoiles', description: 'Ouvrir la fiche des signes du zodiaque.', earned: (p) => !!p.seenThemes['signes-zodiaque'] },
+  { id: 'collectionneuse', emoji: '⭐', title: 'Collectionneuse', description: 'Mettre dix mots en favori.', earned: (p) => Object.keys(p.favorites).length >= 10 },
+  { id: 'gourmande', emoji: '🥞', title: 'Gourmande', description: 'Ouvrir les fiches des crêpes et du fromage.', earned: (p) => !!p.seenThemes['crepes'] && !!p.seenThemes['fromage'] },
   { id: 'juliette', emoji: '🐬', title: 'Le monde de Juliette', description: 'Explorer les quatre premières fiches du vocabulaire spécial.', earned: (p) => ['animaux-marins', 'sports-voile', 'alcool-cocktails', 'ecriture-lecture'].every((id) => p.seenThemes[id]) },
 ]
