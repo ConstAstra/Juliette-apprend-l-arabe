@@ -61,7 +61,10 @@ export function VocabularyPage() {
           aria-label="Chercher un mot"
           className="min-h-12 w-full rounded-xl border border-trait bg-abysse-2 px-4 text-parchemin placeholder:text-brume focus:border-or-400 focus:outline-none"
         />
-        <p className="muted text-xs">{total} mots dans {ALL_THEMES.length} fiches, plus le vocabulaire des paliers.</p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="muted text-xs">{total} mots dans {ALL_THEMES.length} fiches, plus le vocabulaire des paliers.</p>
+          <Link to="/favoris" className="shrink-0 text-xs text-or-300 underline-offset-4 hover:underline">Mes favoris</Link>
+        </div>
       </div>
       {query.trim().length >= 2 && (
         <section className="card divide-y divide-trait/60" aria-label="Résultats de la recherche">
@@ -79,7 +82,7 @@ export function VocabularyPage() {
       )}
       <section className="rounded-3xl border border-lueur-400/30 bg-gradient-to-br from-lueur-600/35 to-abysse p-4">
         <h2 className="text-lg font-extrabold">✨ Le vocabulaire spécial de Juliette</h2>
-        <p className="mb-3 text-sm opacity-90">La mer, la voile, l’art de recevoir, l’amour des livres, les jeux de société et les étoiles.</p>
+        <p className="mb-3 text-sm opacity-90">La mer et la plongée, la voile et le vélo, les cocktails, les crêpes et le fromage, les livres, les jeux de société et les étoiles.</p>
         <div className="grid gap-2 sm:grid-cols-2">
           {JULIETTE_THEMES.map((t) => <ThemeCard key={t.id} theme={t} />)}
         </div>
