@@ -3,6 +3,7 @@ import { Avatar } from '../components/Avatar'
 import { useActiveProfile } from '../store/profiles'
 
 const LINKS = [
+  { to: '/alphabet', emoji: 'ب', title: 'L’alphabet', text: 'Les 28 lettres, leurs quatre formes, le tracé et la reconnaissance' },
   { to: '/vocabulaire', emoji: '📚', title: 'Vocabulaire', text: 'Le vocabulaire spécial de Juliette, le vocabulaire médical et les thèmes généraux' },
   { to: '/favoris', emoji: '⭐', title: 'Mes mots favoris', text: 'Les mots marqués d’une étoile, partout dans l’application' },
   { to: '/expressions', emoji: '💬', title: 'Le carnet d’expressions', text: 'Les expressions du jour déjà découvertes' },

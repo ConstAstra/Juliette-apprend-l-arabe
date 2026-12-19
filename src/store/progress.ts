@@ -51,6 +51,8 @@ export interface ProgressData {
   bestRecognition: number
   seenRefs: Record<string, true>
   readTexts: Record<string, true>
+  /** Leçons quotidiennes accomplies → date et score. */
+  dailyDone: Record<string, { date: string; score: number }>
   /** Mots mis en favori, indexés par leur graphie arabe. */
   favorites: Record<string, Phrase>
   /** Expressions du jour découvertes → date de découverte. */
@@ -72,6 +74,7 @@ interface ProgressActions {
   recordRecognition: (score: number) => void
   markRefSeen: (id: string) => void
   markTextRead: (id: string) => void
+  completeDailyLesson: (id: string, score: number) => void
   toggleFavorite: (phrase: Phrase) => void
   markExpressionSeen: (id: string) => void
   recordGame: (id: string, score: number) => void
@@ -91,6 +94,7 @@ export const INITIAL_PROGRESS: ProgressData = {
   bestRecognition: 0,
   seenRefs: {},
   readTexts: {},
+  dailyDone: {},
   favorites: {},
   seenExpressions: {},
   games: {},
@@ -153,6 +157,12 @@ export const useProgress = create<ProgressData & ProgressActions>()(
         if (favorites[phrase.ar]) delete favorites[phrase.ar]
         else favorites[phrase.ar] = { ar: phrase.ar, tr: phrase.tr, fr: phrase.fr }
         set({ favorites })
+      },
+      completeDailyLesson: (id, score) => {
+        const first = !get().dailyDone[id]
+        set({ dailyDone: { ...get().dailyDone, [id]: { date: get().dailyDone[id]?.date ?? todayKey(), score: Math.max(score, get().dailyDone[id]?.score ?? 0) } } })
+        // La première fois : 20 XP plus le score ; une reprise rapporte seulement le score.
+        get().addXp(first ? 20 + score : score)
       },
       markHistorySeen: (id) => {
         if (get().seenHistory[id]) return

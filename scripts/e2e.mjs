@@ -64,6 +64,49 @@ await step('Expression du jour, lune et carnet', async () => {
   await shot('33-carnet')
 })
 
+await step('Leçon du jour : dix minutes, du début au bilan', async () => {
+  const ctx = await browser.newContext({ ...iphone, locale: 'fr-FR' })
+  const pg = await ctx.newPage()
+  pg.on('pageerror', (e) => errors.push(e.message))
+  await pg.goto(URL_BASE + '#/')
+  await pg.getByText('Leçon du jour · ≈ 10 min').waitFor()
+  await pg.screenshot({ path: join(SHOTS, '36-lecon-du-jour.png') })
+  await pg.getByRole('link', { name: 'Commencer la leçon' }).click()
+  const heading = (name) => pg.getByRole('heading', { name, exact: true })
+  const choose = async () => {
+    await pg.locator('main .grid.gap-2 > button').first().click()
+    await pg.getByRole('button', { name: 'Continuer' }).click()
+  }
+  await heading('La lettre du jour').waitFor()
+  await pg.screenshot({ path: join(SHOTS, '37-lettre-du-jour.png') })
+  await pg.getByRole('button', { name: 'Continuer' }).click()
+  await heading('Mots nouveaux').waitFor()
+  for (let i = 0; i < 5; i++) {
+    if (i === 0) {
+      await pg.getByRole('button', { name: 'Révéler le sens' }).click()
+      await pg.screenshot({ path: join(SHOTS, '38-mots-nouveaux.png') })
+    }
+    await pg.getByRole('button', { name: /Mot suivant|Continuer/ }).click()
+  }
+  await heading('Grammaire express').waitFor()
+  await pg.getByRole('button', { name: 'Une question pour vérifier' }).click()
+  await choose()
+  await heading('Écoute').waitFor()
+  await choose()
+  await heading('Défi final').waitFor()
+  for (let i = 0; i < 5; i++) await choose()
+  await pg.getByText('Leçon accomplie').waitFor()
+  await pg.screenshot({ path: join(SHOTS, '39-lecon-accomplie.png') })
+  const done = await pg.evaluate(() => JSON.parse(localStorage.getItem('jaa-progression-juliette')).state.dailyDone)
+  assert(done['a1-1-j1'], 'leçon non enregistrée')
+  await pg.getByRole('link', { name: 'Revenir à l’accueil' }).click()
+  await pg.getByText('Leçon du jour accomplie').waitFor()
+  await pg.goto(URL_BASE + '#/lecons')
+  await pg.getByText('1 / 39 leçons').waitFor()
+  await pg.screenshot({ path: join(SHOTS, '40-parcours.png') })
+  await ctx.close()
+})
+
 await step('Alphabet : 28 lettres et formes médianes', async () => {
   await go('/alphabet')
   const tiles = page.locator('a[href^="#/alphabet/"]:not([href$="exercice"])')
