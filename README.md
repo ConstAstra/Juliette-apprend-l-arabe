@@ -10,6 +10,7 @@ Application web progressive (PWA) d’apprentissage de l’arabe, en français. 
 - **Alphabet** : les 28 lettres et leurs quatre formes (isolée, initiale, médiane, finale), la prononciation en synthèse vocale, les lettres solaires et lunaires, un atelier de tracé et un exercice de reconnaissance.
 - **Paliers CECR** : quinze paliers, de A1.1 à C1.2. Chaque palier comprend les onglets alphabet, grammaire (avec quiz), prononciation, écriture, vocabulaire, carte mentale, histoire, podcast dialogué (avec écoute active), conversation (reconnaissance vocale ou saisie) et dialectes.
 - **Vocabulaire** : le vocabulaire spécial de Juliette (animaux marins, sports à voile, alcool et cocktails, écriture et lecture) ; « Comprendre ses patients » (le corps, maux et symptômes, maladies, consultation avec dialogue d’écoute, plaintes en dialecte égyptien, levantin et marocain) ; des thèmes généraux.
+- **Parcours quotidien** : 39 leçons de dix minutes (trois par palier), avec échauffement, lettre du jour, mots nouveaux, grammaire express, écoute et défi.
 - **Fiches de référence** : racines trilitères et dix formes verbales (I à X), les trois cas (iʿrāb), conjugaison avec le duel, article et lettres solaires, nombres, expressions idiomatiques.
 - **Révisions espacées (Leitner)** : deux paquets distincts, vocabulaire et grammaire.
 - **Test de niveau CECR** autoévalué (20 affirmations « je peux… »).

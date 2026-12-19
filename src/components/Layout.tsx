@@ -3,25 +3,21 @@ import { useEffect, type ComponentType } from 'react'
 import { useActiveProfile } from '../store/profiles'
 import { levelInfo, streak, useProgress } from '../store/progress'
 import { Avatar } from './Avatar'
-import { IconArch, IconAstrolabe, IconCards, IconCrescent, IconFlame, IconStar8 } from './Icons'
+import { IconArch, IconAstrolabe, IconCards, IconCrescent, IconFlame, IconHourglass, IconStar8 } from './Icons'
 import { Plankton } from './Plankton'
 import { UnlockToast } from './UnlockToast'
 import { XpPulse } from './XpPulse'
 
-const LetterIcon = ({ className }: { className?: string }) => (
-  <span lang="ar" className={`font-arabic text-[1.6rem] leading-none ${className ?? ''}`}>ب</span>
-)
-
 const NAV: { to: string; label: string; Icon: ComponentType<{ className?: string }>; end: boolean }[] = [
   { to: '/', label: 'Accueil', Icon: IconArch, end: true },
-  { to: '/alphabet', label: 'Alphabet', Icon: LetterIcon, end: false },
+  { to: '/lecons', label: 'Leçon', Icon: IconHourglass, end: false },
   { to: '/paliers', label: 'Paliers', Icon: IconAstrolabe, end: false },
   { to: '/revisions', label: 'Réviser', Icon: IconCards, end: false },
   { to: '/plus', label: 'Plus', Icon: IconCrescent, end: false },
 ]
 
 // Pages regroupées sous l'onglet « Plus ».
-const UNDER_MORE = ['/vocabulaire', '/fiches', '/test-niveau', '/progres', '/profils', '/avatar', '/bibliotheque', '/histoire', '/jeux', '/expressions', '/favoris']
+const UNDER_MORE = ['/vocabulaire', '/fiches', '/test-niveau', '/progres', '/profils', '/avatar', '/bibliotheque', '/histoire', '/jeux', '/expressions', '/favoris', '/alphabet']
 
 export function Layout() {
   const profile = useActiveProfile()

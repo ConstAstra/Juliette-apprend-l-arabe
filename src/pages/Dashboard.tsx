@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Ar } from '../components/Ar'
 import { IconCards } from '../components/Icons'
 import { DailyExpression } from '../components/DailyExpression'
+import { TodayLesson } from '../components/TodayLesson'
 import { DailyGoal } from '../components/DailyGoal'
 import { Moon } from '../components/Moon'
 import { NightWord } from '../components/NightWord'
@@ -40,6 +41,8 @@ export function Dashboard() {
           <p className="muted text-xs">{lvl.needed - lvl.current} XP avant le niveau {lvl.level + 1}</p>
         </div>
       </section>
+
+      <TodayLesson />
 
       <DailyExpression />
 

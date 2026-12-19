@@ -4,6 +4,7 @@ import { TIERS, tabsForTier } from './tiers'
 import { REFERENCE } from './reference'
 import { HISTORY } from './history'
 import { EXPRESSIONS } from './expressions'
+import { DAILY_LESSONS } from '../lib/dailyLessons'
 import { levelInfo, streak, type ProgressData } from '../store/progress'
 
 export interface Badge {
@@ -48,5 +49,8 @@ export const BADGES: Badge[] = [
   { id: 'astrologue', emoji: '🔭', title: 'Dans les étoiles', description: 'Ouvrir la fiche des signes du zodiaque.', earned: (p) => !!p.seenThemes['signes-zodiaque'] },
   { id: 'collectionneuse', emoji: '⭐', title: 'Collectionneuse', description: 'Mettre dix mots en favori.', earned: (p) => Object.keys(p.favorites).length >= 10 },
   { id: 'gourmande', emoji: '🥞', title: 'Gourmande', description: 'Ouvrir les fiches des crêpes et du fromage.', earned: (p) => !!p.seenThemes['crepes'] && !!p.seenThemes['fromage'] },
+  { id: 'premiere-lecon', emoji: '⏳', title: 'Dix minutes', description: 'Accomplir une première leçon du jour.', earned: (p) => Object.keys(p.dailyDone).length >= 1 },
+  { id: 'assidue', emoji: '🗓️', title: 'Assidue', description: 'Accomplir trente leçons du jour.', earned: (p) => Object.keys(p.dailyDone).length >= 30 },
+  { id: 'parcours-complet', emoji: '🏺', title: 'Le grand voyage', description: 'Achever tout le parcours quotidien.', earned: (p) => DAILY_LESSONS.every((l) => p.dailyDone[l.id]) },
   { id: 'juliette', emoji: '🐬', title: 'Le monde de Juliette', description: 'Explorer les quatre premières fiches du vocabulaire spécial.', earned: (p) => ['animaux-marins', 'sports-voile', 'alcool-cocktails', 'ecriture-lecture'].every((id) => p.seenThemes[id]) },
 ]

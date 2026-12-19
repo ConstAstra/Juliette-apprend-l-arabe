@@ -20,6 +20,8 @@ import { HistoryPage } from './pages/HistoryPage'
 import { GamesHome, GamePlay } from './pages/GamesPage'
 import { ExpressionsPage } from './pages/ExpressionsPage'
 import { FavoritesPage } from './pages/FavoritesPage'
+import { DailyPathPage } from './pages/DailyPathPage'
+import { DailyLessonPage } from './pages/DailyLessonPage'
 
 export function App() {
   return (
@@ -50,6 +52,8 @@ export function App() {
           <Route path="jeux" element={<GamesHome />} />
           <Route path="expressions" element={<ExpressionsPage />} />
           <Route path="favoris" element={<FavoritesPage />} />
+          <Route path="lecons" element={<DailyPathPage />} />
+          <Route path="lecons/:lessonId" element={<DailyLessonPage />} />
           <Route path="jeux/:gameId" element={<GamePlay />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

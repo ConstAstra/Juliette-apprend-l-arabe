@@ -49,3 +49,13 @@ export const IconStar8 = ({ className }: P) => (
     <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" />
   </svg>
 )
+
+// Sablier : le temps de la leçon du jour.
+export const IconHourglass = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden>
+    <path d="M6 3h12M6 21h12" />
+    <path d="M7 3c0 5 10 6 10 9s-10 4-10 9" />
+    <path d="M17 3c0 5-10 6-10 9s10 4 10 9" />
+    <path d="M10 18.5h4" />
+  </svg>
+)
