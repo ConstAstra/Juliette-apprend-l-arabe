@@ -99,12 +99,12 @@ export function ConversationTab({ tier, onDone }: { tier: Tier; onDone: () => vo
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               placeholder="اُكْتُبِي هُنَا…"
-              aria-label="Votre réponse en arabe"
+              aria-label="Ta réponse en arabe"
               className="min-h-11 min-w-0 flex-1 rounded-xl bg-nuit px-3 font-arabic text-xl ring-1 ring-trait"
             />
             <button className="btn-soft" type="submit">Envoyer</button>
           </form>
-          {turns.length > 0 && !turns[turns.length - 1].ok && <p className="text-sm">Pas tout à fait : essayez encore ou consultez l’indice.</p>}
+          {turns.length > 0 && !turns[turns.length - 1].ok && <p className="text-sm">Pas tout à fait : essaie encore ou consulte l’indice.</p>}
         </div>
       ) : (
         <div className="card text-center">

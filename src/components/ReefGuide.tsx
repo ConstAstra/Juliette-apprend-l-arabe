@@ -22,15 +22,15 @@ const Gain = ({ label, pearls }: { label: string; pearls: number }) => (
 const STEPS: { ar: string; title: string; art: ReactNode; text: ReactNode }[] = [
   {
     ar: 'أَهْلًا!',
-    title: 'Voici votre récif',
+    title: 'Voici ton récif',
     art: <><SeaAnimal id="tortue" className="plonge w-24" /><SeaAnimal id="poisson" className="flotte w-16" /></>,
-    text: <p>Ce coin de mer est à vous. Plus vous apprenez, plus il se peuple. Levez les yeux&nbsp;: le ciel suit l’heure, et la lune est celle de ce soir.</p>,
+    text: <p>Ce coin de mer est à toi. Plus tu apprends, plus il se peuple. Lève les yeux&nbsp;: le ciel suit l’heure, et la lune est celle de ce soir.</p>,
   },
   {
     ar: 'حَيَوَانَاتٌ',
     title: 'Un animal par niveau',
     art: <><SeaAnimal id="pieuvre" className="flotte w-20" /><span className="text-2xl text-or-400" aria-hidden>→</span><SeaAnimal id="requin" silhouette className="flotte w-24" /></>,
-    text: <p>Chaque réponse juste, chaque leçon rapporte de l’XP. Un niveau de plus, et un nouvel animal arrive, jusqu’au niveau 20. Touchez-en un&nbsp;: il vous dira son nom en arabe.</p>,
+    text: <p>Chaque réponse juste, chaque leçon rapporte de l’XP. Un niveau de plus, et un nouvel animal arrive, jusqu’au niveau 20. Touches-en un&nbsp;: il te dira son nom en arabe.</p>,
   },
   {
     ar: 'مَرْجَانٌ',
@@ -50,7 +50,7 @@ const STEPS: { ar: string; title: string; art: ReactNode; text: ReactNode }[] = 
   },
   {
     ar: 'لُؤْلُؤٌ',
-    title: 'Récoltez des perles',
+    title: 'Récolte des perles',
     art: <Treasure id="perle" />,
     text: (
       <ul className="space-y-1.5 text-left">
@@ -62,9 +62,9 @@ const STEPS: { ar: string; title: string; art: ReactNode; text: ReactNode }[] = 
   },
   {
     ar: 'كَنْزٌ',
-    title: 'Offrez-vous des trésors',
+    title: 'Offre-toi des trésors',
     art: <><Treasure id="lanterne" /><Treasure id="coffre" /></>,
-    text: <p>Sous le récif, choisissez un trésor et touchez «&nbsp;Poser&nbsp;». Il rejoint la scène, et il y reste. Du plus modeste, l’étoile de mer, au plus fier, le phare.</p>,
+    text: <p>Sous le récif, choisis un trésor et touche «&nbsp;Poser&nbsp;». Il rejoint la scène, et il y reste. Du plus modeste, l’étoile de mer, au plus fier, le phare.</p>,
   },
 ]
 

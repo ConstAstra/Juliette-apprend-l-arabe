@@ -8,10 +8,13 @@ export function NextAnimal() {
   const lvl = useProgress((s) => s.xp)
   const { level, current, needed, ratio } = levelInfo(lvl)
   const next = AVATARS.find((a) => a.level > level)
-  if (!next) return <p className="muted text-sm">Tous les animaux ont rejoint votre récif.</p>
+  const coming = AVATARS.filter((a) => a.level === next?.level)
+  if (!next) return <p className="muted text-sm">Tous les animaux ont rejoint ton récif.</p>
   return (
     <div className="flex items-center gap-3">
-      <SeaAnimal id={next.id} silhouette className="flotte w-20 shrink-0" />
+      <div className="flex shrink-0">
+        {coming.map((a) => <SeaAnimal key={a.id} id={a.id} silhouette className={`flotte ${coming.length > 1 ? 'w-14' : 'w-20'}`} />)}
+      </div>
       <div className="min-w-0 flex-1">
         <div className="font-bold">Qui arrive au niveau {next.level} ?</div>
         <ProgressBar value={ratio} className="mt-1.5" />

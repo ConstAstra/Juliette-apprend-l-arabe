@@ -45,7 +45,7 @@ export const LIBRARY: LibraryText[] = [
     title: 'La tortue et les deux canes',
     arTitle: 'اَلسُّلَحْفَاةُ وَالْبَطَّتَانِ',
     source: 'D’après « Kalīla wa Dimna » d’Ibn al-Muqaffaʿ (VIIIe siècle)',
-    intro: 'Le recueil de fables Kalīla wa Dimna, traduit en arabe au VIIIe siècle, a inspiré La Fontaine. Remarquez les nombreux duels : il y a deux canes !',
+    intro: 'Le recueil de fables Kalīla wa Dimna, traduit en arabe au VIIIe siècle, a inspiré La Fontaine. Remarque les nombreux duels : il y a deux canes !',
     lines: [
       p('كَانَتْ سُلَحْفَاةٌ تَعِيشُ فِي بُحَيْرَةٍ مَعَ صَدِيقَتَيْنِ مِنَ الْبَطِّ.', 'kānat sulaḥfātun taʿīshu fī buḥayratin maʿa ṣadīqatayni mina l-baṭṭ.', 'Une tortue vivait dans un lac avec deux amies canes.'),
       p('وَفِي سَنَةٍ جَفَّ مَاءُ الْبُحَيْرَةِ.', 'wa-fī sanatin jaffa mā’u l-buḥayra.', 'Une année, l’eau du lac s’assécha.'),
@@ -143,7 +143,7 @@ export const LIBRARY: LibraryText[] = [
     title: 'Les dauphins de la Méditerranée',
     arTitle: 'دَلَافِينُ الْبَحْرِ الْمُتَوَسِّطِ',
     source: 'Texte original, dans le style de la presse',
-    intro: 'Un court article comme on en lit dans les journaux. Essayez-le d’abord sans diacritiques : c’est ainsi que s’écrit la presse.',
+    intro: 'Un court article comme on en lit dans les journaux. Essaie-le d’abord sans diacritiques : c’est ainsi que s’écrit la presse.',
     lines: [
       p('يَعِيشُ فِي الْبَحْرِ الْأَبْيَضِ الْمُتَوَسِّطِ عَدَدٌ كَبِيرٌ مِنَ الدَّلَافِينِ.', 'yaʿīshu fī l-baḥri l-abyaḍi l-mutawassiṭi ʿadadun kabīrun mina d-dalāfīn.', 'Un grand nombre de dauphins vivent en Méditerranée.'),
       p('اَلدُّلْفِينُ حَيَوَانٌ ذَكِيٌّ جِدًّا، يَتَوَاصَلُ مَعَ أَصْدِقَائِهِ بِأَصْوَاتٍ وَصَفِيرٍ.', 'ad-dulfīnu ḥayawānun dhakiyyun jiddan, yatawāṣalu maʿa aṣdiqā’ihi bi-aṣwātin wa-ṣafīr.', 'Le dauphin est un animal très intelligent, qui communique avec ses compagnons par des sons et des sifflements.'),

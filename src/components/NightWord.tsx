@@ -42,7 +42,7 @@ export function NightWord() {
           <SpeakButton text={word.ar} />
         </div>
       ) : (
-        <p className="muted text-center text-sm">Touchez pour lever le voile.</p>
+        <p className="muted text-center text-sm">Touche pour lever le voile.</p>
       )}
     </Ornate>
   )

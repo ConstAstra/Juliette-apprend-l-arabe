@@ -248,3 +248,6 @@ button.card:active:not(:disabled) { transform: translateY(4px); box-shadow: none
 
 /* El Messiri est fine : les chiffres et titres hors h1-h3 gagnent un peu de corps. */
 .font-display { font-weight: 600; }
+
+@keyframes tapote { 0%, 60%, 100% { transform: translateY(0) scale(1); } 75% { transform: translateY(3px) scale(0.86); } }
+@utility tapote { animation: tapote 1.5s ease-in-out infinite; }

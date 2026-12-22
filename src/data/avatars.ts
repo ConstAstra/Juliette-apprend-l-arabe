@@ -19,6 +19,7 @@ export const AVATARS: SeaAvatar[] = [
   { id: 'coquillage', emoji: '🐚', ar: 'صَدَفَةٌ', tr: 'ṣadafa', fr: 'le coquillage', level: 3 },
   { id: 'phoque', emoji: '🦭', ar: 'فُقْمَةٌ', tr: 'fuqma', fr: 'le phoque', level: 4 },
   { id: 'calamar', emoji: '🦑', ar: 'حَبَّارٌ', tr: 'ḥabbār', fr: 'le calamar', level: 5 },
+  { id: 'cachalot', ar: 'حُوتُ الْعَنْبَرِ', tr: 'ḥūtu l-ʿanbar', fr: 'le cachalot (« baleine de l’ambre gris »)', level: 5 },
   { id: 'crevette', emoji: '🦐', ar: 'رُوبْيَانٌ', tr: 'rūbyān', fr: 'la crevette', level: 6 },
   { id: 'homard', emoji: '🦞', ar: 'جَرَادُ الْبَحْرِ', tr: 'jarādu l-baḥr', fr: 'le homard (« sauterelle de mer »)', level: 7 },
   { id: 'requin', emoji: '🦈', ar: 'قِرْشٌ', tr: 'qirsh', fr: 'le requin', level: 8 },

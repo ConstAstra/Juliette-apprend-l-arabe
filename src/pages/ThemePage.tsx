@@ -68,7 +68,7 @@ export function ThemePage() {
       {theme.dialogue && <Dialogue podcast={theme.dialogue} />}
       {cards && (
         <p className="muted flex items-center gap-2 text-sm">
-          Touchez une carte pour la retourner. <SpeakButton text={theme.words.map((w) => w.ar).join('، ')} label="Écouter toute la liste" />
+          Touche une carte pour la retourner. <SpeakButton text={theme.words.map((w) => w.ar).join('، ')} label="Écouter toute la liste" />
         </p>
       )}
     </div>

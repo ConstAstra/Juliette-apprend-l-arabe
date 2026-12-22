@@ -15,11 +15,11 @@ export function PlacementPage() {
     return (
       <div className="card space-y-3 text-center">
         <p className="text-5xl">🧭</p>
-        <h1 className="text-2xl font-extrabold">Votre niveau estimé : {result}</h1>
+        <h1 className="text-2xl font-extrabold">Ton niveau estimé : {result}</h1>
         <p className="muted">
           {result === 'Pré-A1' || result === 'A1'
             ? 'Le palier A1.1 est le point de départ idéal : alphabet, voyelles et salutations.'
-            : 'Les paliers au-delà de A1 sont en préparation ; en attendant, les fiches de référence et les révisions vous attendent.'}
+            : 'Les paliers au-delà de A1 sont en préparation ; en attendant, les fiches de référence et les révisions t’attendent.'}
         </p>
         <div className="flex justify-center gap-2">
           <button className="btn-soft" onClick={() => { setResult(null); setAnswers({}) }}>Refaire le test</button>

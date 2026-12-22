@@ -16,7 +16,7 @@ export function TierSealed({ tier, next, onClose }: { tier: Tier; next?: Tier; o
         <p className="text-xs tracking-[0.25em] text-lueur-300 uppercase">Palier scellé</p>
         <Ar as="p" text={tier.arTitle} className="lueur-or text-4xl text-or-300" />
         <h2 className="text-2xl">{tier.title}</h2>
-        <p className="muted">Toutes les sections sont accomplies. Le sceau est d’or, et +50 XP rejoignent votre trésor.</p>
+        <p className="muted">Toutes les sections sont accomplies. Le sceau est d’or, et +50 XP rejoignent ton trésor.</p>
         <div className="flex flex-col gap-2">
           {next && (
             <Link to={`/paliers/${next.id}`} onClick={onClose} className="btn-primary">

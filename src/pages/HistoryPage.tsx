@@ -14,7 +14,7 @@ export function HistoryPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl">Histoire du monde arabophone</h1>
-        <p className="muted">Quinze siècles d’une langue, des caravanes de l’Arabie aux villes d’aujourd’hui. Touchez une époque pour l’ouvrir.</p>
+        <p className="muted">Quinze siècles d’une langue, des caravanes de l’Arabie aux villes d’aujourd’hui. Touche une époque pour l’ouvrir.</p>
       </div>
       <ol className="relative space-y-4 border-l border-or-400/40 pl-6">
         {HISTORY.map((ch) => {
@@ -49,7 +49,7 @@ export function HistoryPage() {
                     </div>
                     {ch.fact && (
                       <p className="rounded-xl border border-lueur-400/30 bg-lueur-600/10 p-3 text-sm">
-                        <b className="text-lueur-300">Le saviez-vous ?</b> {ch.fact}
+                        <b className="text-lueur-300">Le savais-tu ?</b> {ch.fact}
                       </p>
                     )}
                   </div>

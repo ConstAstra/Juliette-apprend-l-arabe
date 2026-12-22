@@ -11,7 +11,7 @@ export function FavoritesPage() {
       <div>
         <h1 className="text-2xl">Mes mots favoris</h1>
         <p className="muted">
-          Touchez l’étoile à côté de n’importe quel mot, dans une leçon, une fiche ou un texte, pour le garder ici. Vos favoris rejoignent aussi le paquet de révision « Vocabulaire ».
+          Touche l’étoile à côté de n’importe quel mot, dans une leçon, une fiche ou un texte, pour le garder ici. Tes favoris rejoignent aussi le paquet de révision « Vocabulaire ».
         </p>
       </div>
       {favorites.length ? (
@@ -24,7 +24,7 @@ export function FavoritesPage() {
       ) : (
         <div className="card text-center">
           <p className="font-display text-xl text-or-300">Aucun favori pour l’instant</p>
-          <p className="muted mt-1 text-sm">Commencez par une fiche du vocabulaire, et touchez l’étoile des mots que vous aimez.</p>
+          <p className="muted mt-1 text-sm">Commence par une fiche du vocabulaire, et touche l’étoile des mots que tu aimes.</p>
           <Link to="/vocabulaire" className="btn-soft mt-3">Ouvrir le vocabulaire</Link>
         </div>
       )}

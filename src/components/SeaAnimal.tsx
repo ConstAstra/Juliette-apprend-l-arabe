@@ -144,6 +144,18 @@ const DRAWINGS: Record<string, ReactNode> = {
       <Eye x={-20} y={-1} /><path d="M-29 4Q-25 7-21 4" fill="none" stroke="#2f6f93" strokeLinecap="round" />
     </>
   ),
+  cachalot: (
+    <>
+      <g className="a-jet" fill="none" stroke="#c9f3f5" strokeLinecap="round" strokeWidth="1.800"><path d="M-25-14Q-27-19-32-20M-25-14Q-24-20-20-22" /></g>
+      <path className="a-queue" d="M21 0Q25-8 32-12 33-4 29 0 33 3 32 9 25 7 20 4Z" fill="#46506b" />
+      <path d="M-31 4Q-33-13-26-14-8-16 5-11L9-13 12-9 16-9 18-5Q22-3 23 1 14 9-4 10-14 10-19 6L-30 6Z" fill="#66728f" />
+      <path d="M-30 6-12 6Q-13 10-17 10.500-25 9.500-30 8Z" fill="#aab4ca" /><path d="M-30 6H-12" stroke="#38415a" strokeLinecap="round" />
+      <path d="M-28 6V7.500M-25 6V8M-22 6V8.300M-19 6V8.300M-16 6V8" stroke="#fff" strokeWidth="1.100" />
+      <path d="M0-6Q5-3 3 2M6-7Q11-4 9 1M12-5Q16-3 14 1" fill="none" stroke="#525d7a" strokeLinecap="round" strokeWidth="1.300" /><path d="M-27-10Q-18-13-8-12" fill="none" stroke="#8d99b5" strokeLinecap="round" strokeWidth="1.800" />
+      <path className="a-nageoire" d="M-7 6Q-7 15 1 17 3 11 1 6Z" fill="#46506b" />
+      <Eye x={-12} y={1} r={1.700} />
+    </>
+  ),
   hippocampe: (
     <>
       <path className="a-nageoire" d="M6-5Q14-6 14 2 9 5 6 3Z" fill="#f7d071" />

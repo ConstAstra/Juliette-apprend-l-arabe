@@ -12,7 +12,7 @@ export const HISTORY: HistoryChapter[] = [
     paragraphs: [
       'Bien avant d’être écrite partout, la langue arabe vivait par la voix. Dans la péninsule Arabique, les tribus nomades et les cités caravanières faisaient circuler l’encens, les épices et les poèmes.',
       'Au nord, les Nabatéens bâtirent Pétra ; leur écriture, en se liant peu à peu, est l’ancêtre direct de l’alphabet arabe. Au sud, les royaumes du Yémen, comme celui de Saba, prospéraient grâce au commerce.',
-      'Les plus beaux poèmes, les Muʿallaqāt (« les suspendues »), étaient récités lors des grandes foires. Imru’ al-Qays, que vous pouvez lire dans la bibliothèque, en est le plus célèbre auteur.',
+      'Les plus beaux poèmes, les Muʿallaqāt (« les suspendues »), étaient récités lors des grandes foires. Imru’ al-Qays, que tu peux lire dans la bibliothèque, en est le plus célèbre auteur.',
     ],
     words: [p('قَافِلَةٌ', 'qāfila', 'une caravane'), p('قَبِيلَةٌ', 'qabīla', 'une tribu'), p('شَاعِرٌ', 'shāʿir', 'un poète')],
     fact: 'Le mot français « caravane » vient du persan, mais « magasin » vient de l’arabe مَخْزَنٌ (makhzan), « entrepôt ».',
@@ -24,7 +24,7 @@ export const HISTORY: HistoryChapter[] = [
     arTitle: 'لُغَةُ الدَّوَاوِينِ',
     paragraphs: [
       'En un siècle, un immense empire s’étend de l’Espagne à l’Asie centrale. Les califes omeyyades, installés à Damas, font de l’arabe la langue officielle de l’administration vers l’an 700.',
-      'L’écriture se perfectionne : on ajoute les points qui distinguent ب ت ث, puis les signes des voyelles brèves que vous apprenez aujourd’hui. Ils servaient déjà à éviter les erreurs de lecture.',
+      'L’écriture se perfectionne : on ajoute les points qui distinguent ب ت ث, puis les signes des voyelles brèves que tu apprends aujourd’hui. Ils servaient déjà à éviter les erreurs de lecture.',
     ],
     words: [p('دِمَشْقُ', 'Dimashq', 'Damas'), p('دِيوَانٌ', 'dīwān', 'un registre, une administration ; un recueil de poèmes'), p('خَطٌّ', 'khaṭṭ', 'l’écriture, la calligraphie')],
     fact: 'Le mot « douane » vient de دِيوَانٌ (dīwān), le bureau où l’on enregistrait les taxes.',
@@ -75,7 +75,7 @@ export const HISTORY: HistoryChapter[] = [
     arTitle: 'اَلنَّهْضَةُ',
     paragraphs: [
       'Après des siècles où l’arabe littéraire s’était figé, une « renaissance » (النَّهْضَةُ) s’épanouit au Caire, à Beyrouth et à Damas. Imprimeries, journaux et traductions se multiplient.',
-      'Les écrivains modernisent la langue : ils forgent des mots nouveaux à partir des racines anciennes pour dire le train, le journal ou l’hôpital moderne. C’est la naissance de l’arabe standard moderne, celui que vous apprenez.',
+      'Les écrivains modernisent la langue : ils forgent des mots nouveaux à partir des racines anciennes pour dire le train, le journal ou l’hôpital moderne. C’est la naissance de l’arabe standard moderne, celui que tu apprends.',
     ],
     words: [p('جَرِيدَةٌ', 'jarīda', 'un journal'), p('مَطْبَعَةٌ', 'maṭbaʿa', 'une imprimerie'), p('تَرْجَمَةٌ', 'tarjama', 'une traduction')],
     fact: 'Pour « train », on a recyclé قِطَارٌ (qiṭār), qui désignait autrefois une file de chameaux attachés les uns aux autres.',

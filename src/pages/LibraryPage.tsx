@@ -21,7 +21,7 @@ export function LibraryList() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl">La bibliothèque</h1>
-        <p className="muted">Contes, fables, poésie et textes d’aujourd’hui. Chaque texte lu enrichit votre paquet de révision.</p>
+        <p className="muted">Contes, fables, poésie et textes d’aujourd’hui. Chaque texte lu enrichit ton paquet de révision.</p>
       </div>
       {GENRES.map((genre) => {
         const texts = LIBRARY.filter((t) => t.genre === genre)
@@ -131,12 +131,12 @@ export function TextReader() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg text-or-300">Avez-vous compris ?</h2>
+        <h2 className="text-lg text-or-300">As-tu compris ?</h2>
         <Quiz questions={text.quiz} onFinish={() => markRead(text.id)} />
       </section>
 
       {read ? (
-        <p className="text-center font-semibold text-lueur-400">✓ Texte lu ; son glossaire a rejoint vos révisions.</p>
+        <p className="text-center font-semibold text-lueur-400">✓ Texte lu ; son glossaire a rejoint tes révisions.</p>
       ) : (
         <button className="btn-soft w-full" onClick={() => markRead(text.id)}>J’ai lu ce texte (+15 XP)</button>
       )}

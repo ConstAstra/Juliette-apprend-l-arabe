@@ -124,7 +124,7 @@ function WordsStep({ lesson, onDone }: { lesson: DailyLesson; onDone: () => void
   }, [word, rate])
   return (
     <div className="space-y-3">
-      <p className="muted text-sm">Écoutez, répétez à voix haute, puis découvrez le sens ({i + 1} / {lesson.words.length}).</p>
+      <p className="muted text-sm">Écoute, répète à voix haute, puis découvre le sens ({i + 1} / {lesson.words.length}).</p>
       <div className="card space-y-2 text-center">
         <Ar as="p" text={word.ar} className="lueur-or py-3 text-4xl leading-[1.8] text-or-300" />
         <SpeakButton text={word.ar} />
@@ -185,7 +185,7 @@ function ListenStep({ lesson, onDone }: { lesson: DailyLesson; onDone: (ok: bool
     <div className="space-y-3">
       <div className="card flex items-center gap-3">
         <SpeakButton text={lesson.listen.ar} label="Réécouter la phrase" />
-        <p className="flex-1 text-sm">Écoutez la phrase (sans la lire !), puis choisissez sa traduction.</p>
+        <p className="flex-1 text-sm">Écoute la phrase (sans la lire !), puis choisis sa traduction.</p>
       </div>
       {answered && <Ar as="p" text={lesson.listen.ar} className="card text-center text-2xl" />}
       <Choice options={options} answer={lesson.listen.fr} onDone={(ok) => { setAnswered(true); onDone(ok) }} />
@@ -298,7 +298,7 @@ export function DailyLessonPage() {
           </div>
           <p className="lueur-or font-display text-3xl text-or-300">Leçon accomplie</p>
           <p>
-            {score} / {maxScore} bonnes réponses, en {Math.max(1, Math.round(seconds / 60))} min. Les mots du jour rejoignent vos révisions.
+            {score} / {maxScore} bonnes réponses, en {Math.max(1, Math.round(seconds / 60))} min. Les mots du jour rejoignent tes révisions.
           </p>
           {following ? (
             <div className="card space-y-2">
@@ -307,7 +307,7 @@ export function DailyLessonPage() {
               <Link to={`/lecons/${following.id}`} className="btn-soft w-full">Faire la suivante dès maintenant</Link>
             </div>
           ) : (
-            <p className="font-display text-xl text-lueur-300">Vous avez achevé tout le parcours quotidien. مَبْرُوكٌ !</p>
+            <p className="font-display text-xl text-lueur-300">Tu as achevé tout le parcours quotidien. مَبْرُوكٌ !</p>
           )}
         </div>
       )}

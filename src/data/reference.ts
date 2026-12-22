@@ -70,7 +70,7 @@ export const REFERENCE: RefSheet[] = [
       },
       {
         title: 'Une racine, plusieurs formes : ع ل م',
-        paragraphs: ['Voyez comment la racine du savoir se déploie : savoir, enseigner (faire savoir), apprendre (se faire savoir), s’informer (chercher à savoir).'],
+        paragraphs: ['Vois comment la racine du savoir se déploie : savoir, enseigner (faire savoir), apprendre (se faire savoir), s’informer (chercher à savoir).'],
         examples: [
           p('عَلِمَ', 'ʿalima', 'savoir (forme I)'),
           p('عَلَّمَ', 'ʿallama', 'enseigner (forme II)'),
@@ -148,7 +148,7 @@ export const REFERENCE: RefSheet[] = [
         title: 'Pourquoi on ne les entend presque pas',
         paragraphs: [
           'En fin de phrase (à la « pause », وَقْف), on supprime la voyelle finale : on dit « al-kitāb » et non « al-kitābu ». Dans les dialectes, les cas ont disparu. On les prononce surtout dans la lecture soignée, les discours, la poésie et les informations.',
-          'Conseil : apprenez à les reconnaître à l’écrit, sans vous paralyser à l’oral.',
+          'Conseil : apprends à les reconnaître à l’écrit, sans te paralyser à l’oral.',
         ],
       },
     ],
@@ -260,7 +260,7 @@ export const REFERENCE: RefSheet[] = [
       },
       {
         title: 'Exemples',
-        paragraphs: ['Écoutez la différence :'],
+        paragraphs: ['Écoute la différence :'],
         examples: [
           p('اَلشَّمْسُ', 'ash-shams', 'le soleil (solaire)'),
           p('اَلْقَمَرُ', 'al-qamar', 'la lune (lunaire)'),
@@ -374,7 +374,7 @@ export const REFERENCE: RefSheet[] = [
       },
       {
         title: 'Proverbes',
-        paragraphs: ['À glisser dans la conversation pour faire sourire vos interlocuteurs :'],
+        paragraphs: ['À glisser dans la conversation pour faire sourire tes interlocuteurs :'],
         examples: [
           p('مَنْ جَدَّ وَجَدَ', 'man jadda wajad', 'qui s’applique trouve (le succès)'),
           p('اَلصَّبْرُ مِفْتَاحُ الْفَرَجِ', 'aṣ-ṣabru miftāḥu l-faraj', 'la patience est la clé du soulagement'),
@@ -388,7 +388,7 @@ export const REFERENCE: RefSheet[] = [
       card('expr-raas', 'Que veut dire عَلَى رَأْسِي ?', 'Avec grand plaisir (« sur ma tête »)', { ar: 'عَلَى رَأْسِي' }),
       card('expr-layla', 'Que veut dire بَيْنَ لَيْلَةٍ وَضُحَاهَا ?', 'Du jour au lendemain', { ar: 'بَيْنَ لَيْلَةٍ وَضُحَاهَا' }),
       card('expr-jadda', 'Que veut dire مَنْ جَدَّ وَجَدَ ?', 'Qui s’applique réussit', { ar: 'مَنْ جَدَّ وَجَدَ' }),
-      card('expr-sabr', 'Complétez : اَلصَّبْرُ مِفْتَاحُ…', 'اَلْفَرَجِ : la patience est la clé du soulagement', { ar: 'اَلصَّبْرُ مِفْتَاحُ…', answerAr: 'اَلْفَرَجِ' }),
+      card('expr-sabr', 'Complète : اَلصَّبْرُ مِفْتَاحُ…', 'اَلْفَرَجِ : la patience est la clé du soulagement', { ar: 'اَلصَّبْرُ مِفْتَاحُ…', answerAr: 'اَلْفَرَجِ' }),
       card('expr-osfour', '« Faire d’une pierre deux coups » ?', 'Frapper deux moineaux d’une seule pierre', { answerAr: 'ضَرَبَ عُصْفُورَيْنِ بِحَجَرٍ وَاحِدٍ' }),
     ],
   },
