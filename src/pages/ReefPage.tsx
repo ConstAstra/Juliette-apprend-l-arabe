@@ -1,11 +1,14 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Ar } from '../components/Ar'
 import { Pearl } from '../components/Pearl'
 import { ReefScene } from '../components/ReefScene'
 import { SpeakButton } from '../components/SpeakButton'
-import { AVATARS } from '../data/avatars'
+import { NextAnimal } from '../components/NextAnimal'
+import { AVATARS, type SeaAvatar } from '../data/avatars'
 import { TREASURES } from '../data/treasures'
 import { rewarded } from '../lib/feedback'
+import { speak } from '../lib/speech'
 import { LESSON_PEARLS, levelInfo, useProgress } from '../store/progress'
 
 /** Mon récif : la scène en grand, et les trésors à y poser. */
@@ -14,21 +17,39 @@ export function ReefPage() {
   const reef = useProgress((s) => s.reef)
   const buy = useProgress((s) => s.buyTreasure)
   const level = useProgress((s) => levelInfo(s.xp).level)
-  const nextAnimal = AVATARS.find((a) => a.level > level)
+  const rate = useProgress((s) => s.settings.speechRate)
+  const [met, setMet] = useState<SeaAvatar | null>(null)
+  const present = AVATARS.filter((a) => a.level <= level).length
+
+  const greet = (a: SeaAvatar) => {
+    setMet(a)
+    void speak(a.ar, rate)
+  }
 
   return (
     <div className="space-y-5">
-      <div className="-mx-4 -mt-5"><ReefScene className="h-[26rem] sm:rounded-b-3xl" /></div>
+      <div className="relative -mx-4 -mt-5">
+        <ReefScene deep onAnimal={greet} className="max-h-[40rem] w-full sm:rounded-b-3xl" />
+        <div role="status" className="pointer-events-none absolute inset-x-4 top-4">
+          {met ? (
+            <div key={met.id} className="combo-reste w-fit max-w-[72%] rounded-2xl border border-or-400/60 bg-nuit/80 px-5 py-2 backdrop-blur">
+              <Ar text={met.ar} className="text-3xl text-or-300" />
+              <div className="text-sm"><i>{met.tr}</i> · {met.fr}</div>
+            </div>
+          ) : (
+            <span className="block w-fit max-w-[62%] rounded-2xl bg-nuit/60 px-3 py-1.5 text-sm backdrop-blur">Touchez un animal : il vous dira son nom</span>
+          )}
+        </div>
+      </div>
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl">Mon récif</h1>
-          <p className="muted text-sm">
-            Chaque leçon y fait pousser une algue, chaque niveau y attire des animaux
-            {nextAnimal && <> : au niveau {nextAnimal.level} viendra {nextAnimal.fr.replace(/ \(.*\)$/, '')}</>}.
-          </p>
+<p className="muted text-sm">{present} animaux sur {AVATARS.length}. Chaque niveau en attire un, chaque leçon fait pousser une algue ou un corail.</p>
         </div>
         <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-or-400/50 px-3 py-1.5 font-display text-lg text-or-300 tabular-nums"><Pearl className="size-5" /> {pearls}</span>
       </div>
+
+      <section className="card"><NextAnimal /></section>
 
       <section className="space-y-3">
         <h2 className="titre-orne text-lg">Les trésors</h2>

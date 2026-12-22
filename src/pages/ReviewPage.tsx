@@ -90,8 +90,7 @@ export function ReviewSession() {
   if (!card) {
     return (
       <div className="card space-y-3 text-center">
-        <p className="text-5xl">🎉</p>
-        <h1 className="text-xl font-extrabold">Séance terminée</h1>
+                <h1 className="text-xl font-extrabold">Séance terminée</h1>
         <p>{known} carte{known > 1 ? 's' : ''} sue{known > 1 ? 's' : ''} du premier coup sur {total}.</p>
         <Link to="/revisions" className="btn-primary">Retour aux révisions</Link>
       </div>

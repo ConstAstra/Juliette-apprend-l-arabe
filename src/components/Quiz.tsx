@@ -15,7 +15,7 @@ export function Quiz({ questions, onFinish }: { questions: QuizQuestion[]; onFin
   if (!q) {
     return (
       <div className="card text-center">
-        <p className="text-4xl">{score === questions.length ? '🏆' : '🎯'}</p>
+        <p className="lueur-or font-display text-2xl text-or-300">{score === questions.length ? 'Sans faute !' : 'C’est fait'}</p>
         <p className="mt-2 text-xl font-bold">
           {score} / {questions.length}
         </p>
@@ -55,7 +55,7 @@ export function Quiz({ questions, onFinish }: { questions: QuizQuestion[]; onFin
       {picked !== null && (
         <div className="mt-3 flex items-center justify-between gap-3">
           <p className="text-sm">
-            {picked === q.answer ? '✅ Bravo !' : '❌ Pas tout à fait.'} {q.explanation}
+            {picked === q.answer ? '✓ Bravo !' : '✗ Pas tout à fait.'} {q.explanation}
           </p>
           <button
             className="btn-primary"

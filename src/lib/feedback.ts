@@ -43,7 +43,8 @@ function note(frequency: number, at = 0, length = 0.35, volume = 0.12) {
 }
 
 function vibrate(pattern: number | number[]) {
-  if (useProgress.getState().settings.sounds) navigator.vibrate?.(pattern)
+  // Les navigateurs refusent de vibrer avant le premier toucher.
+  if (useProgress.getState().settings.sounds && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(pattern)
 }
 
 /** À appeler dès qu'une réponse est choisie. */

@@ -64,7 +64,7 @@ export function ProgressPage() {
         <ProgressBar value={lvl.ratio} className="mt-2" />
         <p className="muted mt-1 text-sm">{lvl.needed - lvl.current} XP avant le niveau {lvl.level + 1}</p>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-          <div><div className="text-xl font-bold">🔥 {streak(progress.activity)}</div><div className="muted text-xs">série</div></div>
+          <div><div className="text-xl font-bold">{streak(progress.activity)}</div><div className="muted text-xs">série</div></div>
           <div><div className="text-xl font-bold">{activeDays}</div><div className="muted text-xs">jours actifs</div></div>
           <div><div className="text-xl font-bold">{Object.keys(progress.seenLetters).length}/{LETTERS.length}</div><div className="muted text-xs">lettres</div></div>
         </div>

@@ -129,7 +129,7 @@ export function RecognitionPage() {
 
       {picked && (
         <div className="flex items-center justify-between gap-3">
-          <p>{picked === q.letter.id ? '✅ Bravo !' : `❌ C’était ${q.letter.name}.`}</p>
+          <p>{picked === q.letter.id ? '✓ Bravo !' : `✗ C’était ${q.letter.name}.`}</p>
           <button className="btn-primary" onClick={nextQuestion}>
             {index + 1 === questions.length ? 'Résultat' : 'Suivant →'}
           </button>

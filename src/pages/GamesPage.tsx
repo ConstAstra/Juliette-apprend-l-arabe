@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Ar } from '../components/Ar'
 import { ProgressBar } from '../components/ProgressBar'
+import { SeaAnimal } from '../components/SeaAnimal'
 import { SpeakButton } from '../components/SpeakButton'
 import { AVATARS } from '../data/avatars'
 import { FORM_ITEMS, FORM_PATTERNS, FORMS, ROOT_ITEMS } from '../data/games'
@@ -254,7 +255,7 @@ function MemoryGame() {
               }`}
             >
               {visible ? (
-                c.kind === 'emoji' ? <span className="text-4xl">{c.animal.emoji}</span> : <Ar text={c.animal.ar} className="text-lg leading-tight text-or-300" />
+                c.kind === 'emoji' ? <SeaAnimal id={c.animal.id} className="w-4/5" /> : <Ar text={c.animal.ar} className="text-lg leading-tight text-or-300" />
               ) : (
                 <svg viewBox="0 0 24 24" className="size-8 text-or-500/50" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
                   <rect x="6" y="6" width="12" height="12" />

@@ -59,3 +59,10 @@ export const IconHourglass = ({ className }: P) => (
     <path d="M10 18.5h4" />
   </svg>
 )
+
+export const IconSpeaker = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base} aria-hidden>
+    <path d="M4 9.500v5h3.500L13 19V5L7.500 9.500Z" fill="currentColor" fillOpacity=".25" />
+    <path d="M16 9q1.800 3 0 6M18.800 6.500q3.400 5.500 0 11" />
+  </svg>
+)

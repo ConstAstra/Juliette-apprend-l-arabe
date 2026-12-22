@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { downloadBackup, importBackup } from '../lib/backup'
 import { canListen, canSpeak, hasArabicVoice } from '../lib/speech'
 import { Link } from 'react-router-dom'
+import { SeaAnimal } from '../components/SeaAnimal'
 import { Avatar } from '../components/Avatar'
 import { AVATAR_COLORS, unlockedAvatars, type AvatarColorId } from '../data/avatars'
 import { useProfiles } from '../store/profiles'
@@ -105,7 +106,7 @@ export function ProfilesPage() {
         <div className="flex flex-wrap gap-2">
           {starters.map((a) => (
             <button type="button" key={a.id} onClick={() => setAvatar(a.id)} aria-pressed={a.id === avatar} aria-label={a.fr} className={`size-11 rounded-full text-2xl ${a.id === avatar ? 'bg-or-400/20 ring-2 ring-or-400' : 'bg-abysse-2'}`}>
-              {a.emoji}
+              <SeaAnimal id={a.id} still className="mx-auto w-9" />
             </button>
           ))}
         </div>

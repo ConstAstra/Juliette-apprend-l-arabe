@@ -62,7 +62,7 @@ export function Quests() {
           chestOpen ? 'border-or-500/40 text-or-400' : chestReady ? 'bat border-or-400 bg-or-400/15 font-bold text-or-300' : 'border-dashed border-trait text-brume'
         }`}
       >
-        {chestOpen ? 'Coffre ouvert. De nouvelles quêtes demain.' : chestReady ? <>Ouvrir le coffre : +{CHEST_PEARLS} <Pearl /></> : <>Trois quêtes récoltées ouvrent le coffre : +{CHEST_PEARLS} <Pearl /></>}
+        {chestOpen ? 'Coffre ouvert. De nouvelles quêtes demain.' : chestReady ? <>Ouvrir le coffre : +{CHEST_PEARLS} <Pearl /></> : <>Le coffre des trois quêtes : +{CHEST_PEARLS} <Pearl /></>}
       </button>
     </section>
   )

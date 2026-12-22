@@ -19,7 +19,7 @@ export function ReefHero() {
   return (
     <section className="relative -mx-4 -mt-5">
       <Link to="/recif" aria-label="Ouvrir mon récif" className="relative block">
-        <ReefScene className="h-[22.5rem] sm:rounded-b-3xl" />
+        <ReefScene className="max-h-[30rem] w-full sm:rounded-b-3xl" />
       </Link>
       <div className="pointer-events-none absolute top-3 left-4">
         <Ar as="p" text={greeting} className="lueur-or w-fit text-3xl text-or-300" />

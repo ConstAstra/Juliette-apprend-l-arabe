@@ -274,8 +274,8 @@ await step('Profils : bascule sans rechargement', async () => {
   await page.getByRole('button', { name: 'Choisir' }).click()
   await page.getByRole('link', { name: 'Accueil' }).click()
   await page.getByRole('heading', { name: /Bienvenue, Juliette/ }).waitFor()
-  // L'XP s'affiche dans la carte « Mon élan », sous l'anneau de l'objectif du jour.
-  await page.getByText(`${xpBefore} XP`, { exact: true }).waitFor({ timeout: 5000 }).catch(() => {
+  await go('/progres')
+  await page.getByText(`${xpBefore} XP au total`, { exact: true }).waitFor({ timeout: 5000 }).catch(() => {
     throw new Error(`XP de Juliette non restaurée (attendu ${xpBefore})`)
   })
   assert((await page.evaluate(() => window.__marqueur)) === 'sans-rechargement', 'la page a été rechargée')
@@ -487,6 +487,8 @@ aside.push(step('Récif et quêtes : récolte, coffre, trésor conservé', async
   await pg.getByText('Coffre ouvert.').waitFor()
   // 15 au départ, 3 × 5, puis 10 du coffre.
   await pg.getByRole('link', { name: /Mon récif 40/ }).click()
+  await pg.getByRole('button', { name: 'Saluer le dauphin' }).dispatchEvent('click')
+  await pg.getByRole('status').getByText('dulfīn').waitFor()
   await pg.getByRole('button', { name: 'Poser l’étoile de mer pour 10 perles' }).click()
   await pg.reload()
   await pg.getByText('dans le récif').waitFor()
