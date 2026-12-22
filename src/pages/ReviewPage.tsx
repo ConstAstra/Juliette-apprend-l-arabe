@@ -5,6 +5,7 @@ import { Medallion } from '../components/Medallion'
 import { ProgressBar } from '../components/ProgressBar'
 import { SpeakButton } from '../components/SpeakButton'
 import { buildSession, deckStats, type ReviewCard } from '../lib/srs'
+import { answered } from '../lib/feedback'
 import { useProgress, type DeckId } from '../store/progress'
 
 const DECKS: { id: DeckId; title: string; ar: string; description: string }[] = [
@@ -100,6 +101,7 @@ export function ReviewSession() {
   const answer = (ok: boolean) => {
     const first = !queue.slice(1).some((c) => c.id === card.id)
     reviewCard(deck, card.id, ok)
+    answered(ok)
     if (ok && first) setKnown((k) => k + 1)
     // Une carte manquée revient en fin de séance.
     setQueue((q) => (ok ? q.slice(1) : [...q.slice(1), q[0]]))

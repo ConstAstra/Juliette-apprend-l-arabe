@@ -6,6 +6,7 @@ import { SpeakButton } from '../components/SpeakButton'
 import { AVATARS } from '../data/avatars'
 import { FORM_ITEMS, FORM_PATTERNS, FORMS, ROOT_ITEMS } from '../data/games'
 import { shuffle, stripTashkeel } from '../lib/arabic'
+import { answered } from '../lib/feedback'
 import { speak } from '../lib/speech'
 import { vocabularyCards } from '../lib/srs'
 import { useProgress } from '../store/progress'
@@ -95,7 +96,7 @@ function ChoiceGame({ id, title, build }: { id: string; title: string; build: ()
             <button
               key={o.id}
               disabled={!!picked}
-              onClick={() => { setPicked(o.id); if (o.id === q.answer) setScore((s) => s + 1) }}
+              onClick={() => { setPicked(o.id); answered(o.id === q.answer); if (o.id === q.answer) setScore((s) => s + 1) }}
               className={`card min-h-16 text-center transition ${state}`}
             >
               {o.label}

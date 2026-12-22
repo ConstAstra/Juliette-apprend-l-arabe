@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { QuizQuestion } from '../data/types'
+import { answered } from '../lib/feedback'
 import { Ar } from './Ar'
 
 const isArabic = (s: string) => /[؀-ۿ]/.test(s)
@@ -41,6 +42,7 @@ export function Quiz({ questions, onFinish }: { questions: QuizQuestion[]; onFin
               disabled={picked !== null}
               onClick={() => {
                 setPicked(i)
+                answered(i === q.answer)
                 if (i === q.answer) setScore((s) => s + 1)
               }}
               className={`min-h-11 rounded-xl px-4 py-2 text-left ring-1 ring-trait ${state}`}

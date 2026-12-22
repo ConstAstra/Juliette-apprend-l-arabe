@@ -13,6 +13,7 @@ export function SpeakButton({ text, label = 'Écouter', className = '' }: { text
       onClick={async (e) => {
         e.stopPropagation()
         setPlaying(true)
+        useProgress.getState().bump('ecoute')
         await speak(text, rate)
         setPlaying(false)
       }}

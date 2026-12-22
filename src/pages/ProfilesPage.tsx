@@ -130,6 +130,13 @@ export function ProfilesPage() {
           <span>Translittération latine</span>
           <input type="checkbox" className="size-5" checked={settings.translit} onChange={(e) => updateSettings({ translit: e.target.checked })} />
         </label>
+        <label className="flex items-center justify-between gap-3">
+          <span>
+            Sons et vibrations
+            <span className="muted block text-sm">Une note du maqâm Hijaz à chaque bonne réponse.</span>
+          </span>
+          <input type="checkbox" className="size-5" checked={settings.sounds} onChange={(e) => updateSettings({ sounds: e.target.checked })} />
+        </label>
         <div>
           <span>Objectif quotidien</span>
           <div className="mt-1 grid grid-cols-4 gap-1">

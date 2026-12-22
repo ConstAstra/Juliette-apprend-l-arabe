@@ -24,6 +24,18 @@ export interface Settings {
   speechRate: number
   /** XP visée chaque jour. */
   dailyGoal: number
+  /** Petites notes et vibrations après chaque réponse. */
+  sounds: boolean
+}
+
+/** Ce que comptent les quêtes du jour. */
+export type DailyEvent = 'lecon' | 'reussite' | 'jeu' | 'combo' | 'ecoute'
+
+export interface DailyState {
+  date: string
+  counts: Partial<Record<DailyEvent, number>>
+  /** Quêtes dont la récompense a été récoltée. */
+  claimed: string[]
 }
 
 export interface LeitnerEntry {
@@ -63,6 +75,11 @@ export interface ProgressData {
   /** Deux paquets Leitner séparés : vocabulaire et grammaire. */
   srs: Record<DeckId, Record<string, LeitnerEntry>>
   placement: Placement | null
+  /** Monnaie du récif : elle se gagne en apprenant, jamais autrement. */
+  pearls: number
+  /** Trésors posés dans le récif. */
+  reef: string[]
+  daily: DailyState
   settings: Settings
 }
 
@@ -81,6 +98,10 @@ interface ProgressActions {
   markHistorySeen: (id: string) => void
   reviewCard: (deck: DeckId, cardId: string, known: boolean) => void
   setPlacement: (level: string) => void
+  /** Compte un événement du jour ; « combo » retient le maximum. */
+  bump: (event: DailyEvent, value?: number) => void
+  claimQuest: (id: string, pearls: number) => void
+  buyTreasure: (id: string, price: number) => void
   updateSettings: (patch: Partial<Settings>) => void
   reset: () => void
 }
@@ -101,8 +122,18 @@ export const INITIAL_PROGRESS: ProgressData = {
   seenHistory: {},
   srs: { vocabulaire: {}, grammaire: {} },
   placement: null,
-  settings: { tashkeel: true, translit: true, speechRate: 0.85, dailyGoal: 30 },
+  pearls: 15,
+  reef: [],
+  daily: { date: '', counts: {}, claimed: [] },
+  settings: { tashkeel: true, translit: true, speechRate: 0.85, dailyGoal: 30, sounds: true },
 }
+
+/** Perles offertes pour une leçon du jour, la première fois. */
+export const LESSON_PEARLS = 10
+
+/** L'état du jour, remis à zéro quand la date a changé. */
+export const todayOf = (daily: DailyState): DailyState =>
+  daily.date === todayKey() ? daily : { date: todayKey(), counts: {}, claimed: [] }
 
 export const useProgress = create<ProgressData & ProgressActions>()(
   persist(
@@ -132,6 +163,7 @@ export const useProgress = create<ProgressData & ProgressActions>()(
       recordRecognition: (score) => {
         set({ bestRecognition: Math.max(get().bestRecognition, score) })
         get().addXp(score)
+        get().bump('jeu')
       },
       markRefSeen: (id) => {
         if (get().seenRefs[id]) return
@@ -146,6 +178,7 @@ export const useProgress = create<ProgressData & ProgressActions>()(
       recordGame: (id, score) => {
         set({ games: { ...get().games, [id]: Math.max(get().games[id] ?? 0, score) } })
         get().addXp(score)
+        get().bump('jeu')
       },
       markExpressionSeen: (id) => {
         if (get().seenExpressions[id]) return
@@ -163,6 +196,8 @@ export const useProgress = create<ProgressData & ProgressActions>()(
         set({ dailyDone: { ...get().dailyDone, [id]: { date: get().dailyDone[id]?.date ?? todayKey(), score: Math.max(score, get().dailyDone[id]?.score ?? 0) } } })
         // La première fois : 20 XP plus le score ; une reprise rapporte seulement le score.
         get().addXp(first ? 20 + score : score)
+        if (first) set({ pearls: get().pearls + LESSON_PEARLS })
+        get().bump('lecon')
       },
       markHistorySeen: (id) => {
         if (get().seenHistory[id]) return
@@ -175,6 +210,22 @@ export const useProgress = create<ProgressData & ProgressActions>()(
         const entry = { box, due: addDays(todayKey(), known ? LEITNER_DAYS[box] : 0) }
         set({ srs: { ...get().srs, [deck]: { ...get().srs[deck], [cardId]: entry } } })
         get().addXp(known ? 2 : 1)
+      },
+      bump: (event, value = 1) => {
+        const day = todayOf(get().daily)
+        const before = day.counts[event] ?? 0
+        const after = event === 'combo' ? Math.max(before, value) : before + value
+        set({ daily: { ...day, counts: { ...day.counts, [event]: after } } })
+      },
+      claimQuest: (id, pearls) => {
+        const day = todayOf(get().daily)
+        if (day.claimed.includes(id)) return
+        set({ daily: { ...day, claimed: [...day.claimed, id] }, pearls: get().pearls + pearls })
+      },
+      buyTreasure: (id, price) => {
+        const { pearls, reef } = get()
+        if (reef.includes(id) || pearls < price) return
+        set({ pearls: pearls - price, reef: [...reef, id] })
       },
       setPlacement: (level) => {
         set({ placement: { level, date: todayKey() } })
@@ -237,17 +288,27 @@ export function levelInfo(xp: number) {
   return { level, current: xp - floor, needed: next - floor, ratio: (xp - floor) / (next - floor) }
 }
 
+/**
+ * Série de jours. Une nuit de repos par semaine est pardonnée : elle n'allonge pas la série,
+ * mais ne la rompt pas non plus.
+ */
 export function streak(activity: Record<string, number>): number {
+  let day = todayKey()
+  // La journée en cours n'est pas encore manquée.
+  if (!activity[day]) day = addDays(day, -1)
   let count = 0
-  const d = new Date()
-  const key = (x: Date) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`
-  // Une série reste valable tant qu'on n'a pas encore manqué la journée en cours.
-  if (!activity[key(d)]) d.setDate(d.getDate() - 1)
-  while (activity[key(d)]) {
-    count++
-    d.setDate(d.getDate() - 1)
+  let sinceRest = 7
+  for (;;) {
+    if (activity[day]) {
+      count++
+      sinceRest++
+    } else if (sinceRest >= 7 && activity[addDays(day, -1)]) {
+      sinceRest = 0
+    } else {
+      return count
+    }
+    day = addDays(day, -1)
   }
-  return count
 }
 
 const NO_TABS: string[] = []

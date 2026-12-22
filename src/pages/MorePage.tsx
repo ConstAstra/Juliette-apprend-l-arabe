@@ -27,6 +27,7 @@ const SECTIONS: { title: string; entries: Entry[] }[] = [
   {
     title: 'Mon parcours',
     entries: [
+      { to: '/recif', ar: 'مَرْجَان', title: 'Mon récif', text: 'Le récif vivant, ses animaux et ses trésors' },
       { to: '/progres', ar: 'تَقَدُّم', title: 'Progrès', text: 'Niveau, badges et calendrier de régularité' },
       { to: '/test-niveau', ar: 'مُسْتَوَى', title: 'Test de niveau', text: 'Autoévaluation selon le CECR' },
       { to: '/profils', ar: 'أَنَا', title: 'Profils et réglages', text: 'Diacritiques, voix, objectif du jour, sauvegarde' },
