@@ -5,8 +5,8 @@
 
 /* Concept : « les abysses lumineux » — nuit marine, or d'astrolabe, lueur de plancton. */
 @theme {
-  --font-sans: "Nunito", ui-rounded, ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Baloo 2", "Nunito", ui-rounded, sans-serif;
+  --font-sans: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "El Messiri", "Mulish", sans-serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", "Geeza Pro", "Arabic Typesetting", serif;
 
   --color-nuit: #0a0f1f;        /* fond des profondeurs */
@@ -245,3 +245,6 @@
 /* Les réponses s'enfoncent sous le doigt. */
 button.card { box-shadow: 0 4px 0 #131c33; transition: transform 0.1s, box-shadow 0.1s, border-color 0.2s, opacity 0.2s; }
 button.card:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+
+/* El Messiri est fine : les chiffres et titres hors h1-h3 gagnent un peu de corps. */
+.font-display { font-weight: 600; }
