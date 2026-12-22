@@ -77,7 +77,7 @@ export function VocabularyPage() {
               </div>
             ))
           ) : (
-            <p className="muted py-2 text-sm">Aucun mot ne correspond. Essayez un synonyme, ou l’arabe sans voyelles.</p>
+            <p className="muted py-2 text-sm">Aucun mot ne correspond. Essaie un synonyme, ou l’arabe sans voyelles.</p>
           )}
         </section>
       )}

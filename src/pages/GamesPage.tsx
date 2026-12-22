@@ -13,10 +13,10 @@ import { vocabularyCards } from '../lib/srs'
 import { useProgress } from '../store/progress'
 
 const GAMES = [
-  { id: 'racines', title: 'Le chasseur de racines', ar: 'صَيَّادُ الْجُذُورِ', text: 'Retrouvez les trois consonnes cachées au cœur d’un mot.' },
+  { id: 'racines', title: 'Le chasseur de racines', ar: 'صَيَّادُ الْجُذُورِ', text: 'Retrouve les trois consonnes cachées au cœur d’un mot.' },
   { id: 'formes', title: 'Devine la forme', ar: 'خَمِّنِ الْوَزْنَ', text: 'À quelle forme, de I à X, appartient ce verbe ?' },
-  { id: 'oreille', title: 'L’oreille des abysses', ar: 'أُذُنُ الْأَعْمَاقِ', text: 'Écoutez un mot, puis retrouvez-le parmi quatre mots écrits.' },
-  { id: 'memoire', title: 'Le mémo des abysses', ar: 'ذَاكِرَةُ الْأَعْمَاقِ', text: 'Associez chaque animal marin à son nom arabe.' },
+  { id: 'oreille', title: 'L’oreille des abysses', ar: 'أُذُنُ الْأَعْمَاقِ', text: 'Écoute un mot, puis retrouve-le parmi quatre mots écrits.' },
+  { id: 'memoire', title: 'Le mémo des abysses', ar: 'ذَاكِرَةُ الْأَعْمَاقِ', text: 'Associe chaque animal marin à son nom arabe.' },
 ]
 
 export function GamesHome() {
@@ -72,7 +72,7 @@ function ChoiceGame({ id, title, build }: { id: string; title: string; build: ()
     return (
       <div className="card space-y-3 text-center">
         <p className="lueur-or font-display text-5xl text-or-300">{score} / {questions.length}</p>
-        <p>{score === questions.length ? 'Parfait ! Les racines n’ont plus de secret pour vous.' : score >= 7 ? 'Très beau score.' : 'Encore une partie ?'}</p>
+        <p>{score === questions.length ? 'Parfait ! Les racines n’ont plus de secret pour toi.' : score >= 7 ? 'Très beau score.' : 'Encore une partie ?'}</p>
         <div className="flex justify-center gap-2">
           <Link to="/jeux" className="btn-soft">Les jeux</Link>
           <button className="btn-primary" onClick={() => { setRound((r) => r + 1); setIndex(0); setScore(0); setPicked(null) }}>Rejouer</button>
@@ -183,7 +183,7 @@ function buildEarGame(): Question[] {
     return {
       prompt: (
         <>
-          <p className="muted text-sm">Écoutez, puis touchez le mot entendu.</p>
+          <p className="muted text-sm">Écoute, puis touche le mot entendu.</p>
           <p className="lueur-or py-2 font-display text-4xl text-or-300" aria-hidden>?</p>
         </>
       ),

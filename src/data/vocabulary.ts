@@ -93,7 +93,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
     ar: 'قَلَم',
     title: 'Écriture et lecture',
     emoji: '✒️',
-    note: 'Remarquez la racine ك ت ب (k-t-b, « écrire ») : كِتَاب (livre), كَاتِب (écrivain), مَكْتَبَة (bibliothèque), كِتَابَة (écriture). C’est le principe des racines trilitères.',
+    note: 'Remarque la racine ك ت ب (k-t-b, « écrire ») : كِتَاب (livre), كَاتِب (écrivain), مَكْتَبَة (bibliothèque), كِتَابَة (écriture). C’est le principe des racines trilitères.',
     words: words('ecriture-lecture', [
       ['اَلْكِتَابَةُ', 'al-kitāba', 'l’écriture'],
       ['اَلْقِرَاءَةُ', 'al-qirā’a', 'la lecture'],
@@ -455,7 +455,7 @@ export const MEDICAL_THEMES: VocabTheme[] = [
     ar: 'طَبِيب',
     title: 'La consultation',
     emoji: '🏥',
-    note: 'Les formules sont celles du médecin, c’est-à-dire les vôtres. On appelle volontiers un médecin الدُّكْتُور / الدُّكْتُورَة (« docteur »). Les questions sont données au masculin. À une patiente, la terminaison change : أَيْنَ يُؤْلِمُكِ؟ (yu’limuki), هَلْ تَأْخُذِينَ دَوَاءً؟ Et à tout malade, souhaitez سَلَامَتَكَ / سَلَامَتَكِ, « prompt rétablissement » : c’est la formule de réconfort la plus répandue.',
+    note: 'Les formules sont celles du médecin, c’est-à-dire les tiennes. On appelle volontiers un médecin الدُّكْتُور / الدُّكْتُورَة (« docteur »). Les questions sont données au masculin. À une patiente, la terminaison change : أَيْنَ يُؤْلِمُكِ؟ (yu’limuki), هَلْ تَأْخُذِينَ دَوَاءً؟ Et à tout malade, souhaitez سَلَامَتَكَ / سَلَامَتَكِ, « prompt rétablissement » : c’est la formule de réconfort la plus répandue.',
     words: words('consultation', [
       ['طَبِيبٌ / طَبِيبَةٌ', 'ṭabīb / ṭabība', 'un médecin (h / f)'],
       ['أَنَا الدُّكْتُورَةُ جُولْيِيت', 'anā d-duktūratu Jūliyet', 'je suis la docteure Juliette'],
@@ -488,7 +488,7 @@ export const MEDICAL_THEMES: VocabTheme[] = [
     ]),
     dialogue: {
       title: 'Aux urgences',
-      intro: 'Karim arrive aux urgences ; la docteure Juliette le reçoit. Écoutez d’abord sans lire, puis révélez la transcription.',
+      intro: 'Karim arrive aux urgences ; la docteure Juliette le reçoit. Écoute d’abord sans lire, puis révèle la transcription.',
       lines: [
         { speaker: 'Juliette', ar: 'صَبَاحُ الْخَيْرِ، أَنَا الدُّكْتُورَةُ جُولْيِيت. مَا اسْمُكَ؟', fr: 'Bonjour, je suis la docteure Juliette. Comment vous appelez-vous ?' },
         { speaker: 'Karim', ar: 'اِسْمِي كَرِيمٌ.', fr: 'Je m’appelle Karim.' },
@@ -753,7 +753,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
     ar: 'جَمَل',
     title: 'Les animaux',
     emoji: '🐪',
-    note: 'Pour les animaux de la mer, voyez la fiche « Animaux marins » du vocabulaire spécial de Juliette.',
+    note: 'Pour les animaux de la mer, vois la fiche « Animaux marins » du vocabulaire spécial de Juliette.',
     words: words('animaux', [
       ['قِطٌّ', 'qiṭṭ', 'un chat'],
       ['كَلْبٌ', 'kalb', 'un chien'],

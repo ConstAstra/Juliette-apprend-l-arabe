@@ -15,7 +15,7 @@ export function TodayLesson() {
     return (
       <Ornate>
         <p className="font-display text-xl text-or-300">Parcours quotidien achevé</p>
-        <p className="muted text-sm">Les {DAILY_LESSONS.length} leçons sont scellées. Les révisions et les jeux vous attendent.</p>
+        <p className="muted text-sm">Les {DAILY_LESSONS.length} leçons sont scellées. Les révisions et les jeux t’attendent.</p>
       </Ornate>
     )
   }

@@ -80,7 +80,7 @@ export function LetterPage() {
       </section>
 
       <section>
-        <h2 className="mb-2 text-lg font-bold">À vous de tracer</h2>
+        <h2 className="mb-2 text-lg font-bold">À toi de tracer</h2>
         <TraceCanvas glyph={letter.char} />
       </section>
 

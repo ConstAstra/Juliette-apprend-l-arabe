@@ -55,12 +55,12 @@ export const TIERS: Tier[] = [
     pronunciation: [
       {
         title: 'Le son « th » de ث',
-        paragraphs: ['Placez le bout de la langue entre les dents et soufflez, comme dans l’anglais « think ». Ne le confondez pas avec ت (t) ou س (s).'],
+        paragraphs: ['Place le bout de la langue entre les dents et souffle, comme dans l’anglais « think ». Ne le confonds pas avec ت (t) ou س (s).'],
         examples: [p('ثَلَاثَة', 'thalātha', 'trois'), p('ثَوْب', 'thawb', 'un vêtement'), p('تِين', 'tīn', 'des figues')],
       },
       {
         title: 'Brèves et longues',
-        paragraphs: ['La longueur change le sens : tenez les voyelles longues environ deux fois plus longtemps.'],
+        paragraphs: ['La longueur change le sens : tiens les voyelles longues environ deux fois plus longtemps.'],
         examples: [p('بِنْت', 'bint', 'une fille'), p('بَيْت', 'bayt', 'une maison'), p('نَبِيل', 'nabīl', 'noble')],
       },
     ],
@@ -69,7 +69,7 @@ export const TIERS: Tier[] = [
         title: 'Une même silhouette, des points différents',
         paragraphs: [
           'ب ت ث ن ي partagent la même petite « dent » au milieu d’un mot. Seuls les points les distinguent : un dessous pour ب, deux dessus pour ت, trois dessus pour ث, un dessus pour ن, deux dessous pour ي.',
-          'Tracez d’abord le corps de la lettre, de droite à gauche, puis ajoutez les points à la fin.',
+          'Trace d’abord le corps de la lettre, de droite à gauche, puis ajoute les points à la fin.',
         ],
         examples: [p('ـبـ ـتـ ـثـ ـنـ ـيـ', '-b- -t- -th- -n- -y-', 'les cinq formes médianes')],
       },
@@ -125,7 +125,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Sami vous salue : répondez à voix haute (ou en tapant en arabe).',
+      intro: 'Sami te salue : réponds à voix haute (ou en tapant en arabe).',
       steps: [
         { bot: p('مَرْحَبًا!', 'marḥaban !', 'Bonjour !'), expected: ['مرحبا', 'اهلا', 'السلام عليكم'], hint: p('أَهْلًا!', 'ahlan !', 'Salut !') },
         { bot: p('صَبَاحُ الْخَيْرِ.', 'ṣabāḥu l-khayr.', 'Bonjour (le matin).'), expected: ['صباح النور', 'صباح الخير'], hint: p('صَبَاحُ النُّورِ.', 'ṣabāḥu n-nūr.', 'Bonjour (réponse).') },
@@ -288,7 +288,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Layla veut faire votre connaissance.',
+      intro: 'Layla veut faire ta connaissance.',
       steps: [
         { bot: p('مَا اسْمُكِ؟', 'mā smuki ?', 'Comment t’appelles-tu ?'), expected: ['اسمي', 'انا'], hint: p('اِسْمِي جُولْيِيت.', 'ismī Jūliyet.', 'Je m’appelle Juliette.') },
         { bot: p('مِنْ أَيْنَ أَنْتِ؟', 'min ayna anti ?', 'D’où viens-tu ?'), expected: ['انا من', 'من فرنسا'], hint: p('أَنَا مِنْ فَرَنْسَا.', 'anā min faransā.', 'Je viens de France.') },
@@ -372,7 +372,7 @@ export const TIERS: Tier[] = [
       },
       {
         title: 'ع et غ',
-        paragraphs: ['Pour ع, serrez le fond de la gorge comme pour retenir un « a » étranglé. غ est un « r » grasseyé.'],
+        paragraphs: ['Pour ع, serre le fond de la gorge comme pour retenir un « a » étranglé. غ est un « r » grasseyé.'],
         examples: [p('عَيْنٌ', 'ʿayn', 'un œil'), p('عَرَبِيٌّ', 'ʿarabī', 'arabe'), p('غُرْفَةٌ', 'ghurfa', 'une chambre')],
       },
     ],
@@ -435,7 +435,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Sami s’intéresse à votre famille.',
+      intro: 'Sami s’intéresse à ta famille.',
       steps: [
         { bot: p('هَلْ عِنْدَكِ إِخْوَةٌ؟', 'hal ʿindaki ikhwa ?', 'As-tu des frères et sœurs ?'), expected: ['نعم', 'لا', 'عندي'], hint: p('نَعَمْ، عِنْدِي أَخٌ.', 'naʿam, ʿindī akh.', 'Oui, j’ai un frère.') },
         { bot: p('مَا اسْمُ أُمِّكِ؟', 'mā smu ummiki ?', 'Comment s’appelle ta mère ?'), expected: ['اسمها', 'امي'], hint: p('اِسْمُهَا…', 'ismuhā…', 'Elle s’appelle…') },
@@ -518,7 +518,7 @@ export const TIERS: Tier[] = [
         { question: 'Comment dit-on « deux livres » ?', options: ['اِثْنَانِ كِتَابٌ', 'كِتَابَانِ', 'كُتُبٌ'], answer: 1 },
         { question: 'Quel démonstratif pour غُرْفَة (féminin) ?', options: ['هَذَا', 'هَذِهِ', 'هَذَانِ'], answer: 1 },
         { question: 'Quel est ce chiffre ?', ar: '٧', options: ['six', 'sept', 'huit'], answer: 1 },
-        { question: 'Que signifie كَلْبٌ ?', options: ['un cœur', 'un chien', 'un stylo'], answer: 1, explanation: 'Ne confondez pas ك (kalb, chien) et ق (qalb, cœur) !' },
+        { question: 'Que signifie كَلْبٌ ?', options: ['un cœur', 'un chien', 'un stylo'], answer: 1, explanation: 'Ne confonds pas ك (kalb, chien) et ق (qalb, cœur) !' },
       ],
     },
     pronunciation: [
@@ -538,7 +538,7 @@ export const TIERS: Tier[] = [
         title: 'Les lettres complémentaires',
         paragraphs: [
           'Trois signes complètent l’alphabet. ة (tā’ marbūṭa), le « t noué », n’apparaît qu’en fin de mot et marque souvent le féminin. ى (alif maqṣūra) est un alif final en forme de yā’ sans points. ء (hamza) note un coup de glotte, seule ou posée sur أ إ ؤ ئ.',
-          'Enfin, ل suivi de ا forme une ligature obligatoire : لا (lā), que vous avez déjà rencontrée dans « non ».',
+          'Enfin, ل suivi de ا forme une ligature obligatoire : لا (lā), que tu as déjà rencontrée dans « non ».',
         ],
         examples: [p('مَدْرَسَةٌ', 'madrasa', 'une école (ـة)'), p('لَيْلَى', 'Laylā', 'Layla (ـى)'), p('لَا', 'lā', 'non (ligature لا)')],
       },
@@ -592,7 +592,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Sami visite votre maison.',
+      intro: 'Sami visite ta maison.',
       steps: [
         { bot: p('هَلْ هَذَا بَيْتُكِ؟', 'hal hādhā baytuki ?', 'C’est ta maison ?'), expected: ['نعم', 'لا', 'تفضل'], hint: p('نَعَمْ، تَفَضَّلْ!', 'naʿam, tafaḍḍal !', 'Oui, entre !') },
         { bot: p('كَمْ غُرْفَةً فِي بَيْتِكِ؟', 'kam ghurfatan fī baytiki ?', 'Combien de pièces chez toi ?'), expected: ['غرفه', 'غرفتان', 'فيه', 'ثلاث', 'اربع'], hint: p('فِيهِ غُرْفَتَانِ.', 'fīhi ghurfatān.', 'Il y a deux chambres.') },
@@ -623,7 +623,7 @@ export const TIERS: Tier[] = [
           title: 'L’accompli : conjuguer au passé',
           paragraphs: [
             'Le passé se forme en ajoutant des suffixes à la base du verbe (la forme « il »). Prenons ذَهَبَ, « aller » : il suffit d’apprendre la série des terminaisons, identique pour presque tous les verbes réguliers.',
-            'N’oubliez pas le duel : ذَهَبَا, « ils sont allés, tous les deux ».',
+            'N’oublie pas le duel : ذَهَبَا, « ils sont allés, tous les deux ».',
           ],
           table: {
             headers: ['Personne', 'Passé', 'Translittération'],
@@ -674,12 +674,12 @@ export const TIERS: Tier[] = [
     pronunciation: [
       {
         title: 'La chadda change le sens',
-        paragraphs: ['Doubler une consonne n’est pas un détail : c’est souvent le signe de la forme II, qui donne un sens différent. Tenez la consonne doublée un instant de plus.'],
+        paragraphs: ['Doubler une consonne n’est pas un détail : c’est souvent le signe de la forme II, qui donne un sens différent. Tiens la consonne doublée un instant de plus.'],
         examples: [p('دَرَسَ', 'darasa', 'il a étudié'), p('دَرَّسَ', 'darrasa', 'il a enseigné'), p('عَلِمَ', 'ʿalima', 'il a su'), p('عَلَّمَ', 'ʿallama', 'il a appris (à quelqu’un)')],
       },
       {
         title: 'La hamza : un petit coup de glotte',
-        paragraphs: ['La hamza (ء) est l’arrêt bref qu’on entend dans « un‿hibou » prononcé avec soin. Ne l’avalez pas au milieu du mot.'],
+        paragraphs: ['La hamza (ء) est l’arrêt bref qu’on entend dans « un‿hibou » prononcé avec soin. Ne l’avale pas au milieu du mot.'],
         examples: [p('أَكَلَ', 'akala', 'il a mangé'), p('سَأَلَ', 'sa’ala', 'il a demandé'), p('قَرَأَ', 'qara’a', 'il a lu')],
       },
     ],
@@ -687,8 +687,8 @@ export const TIERS: Tier[] = [
       {
         title: 'Premiers pas dans la lecture sans voyelles',
         paragraphs: [
-          'Sans diacritiques, un même squelette de lettres peut se lire de plusieurs façons. C’est le contexte, et votre connaissance des schèmes, qui tranchent.',
-          'Essayez dès maintenant : dans ce palier, basculez sur « Sans diacritiques » et relisez l’histoire.',
+          'Sans diacritiques, un même squelette de lettres peut se lire de plusieurs façons. C’est le contexte, et ta connaissance des schèmes, qui tranchent.',
+          'Essaie dès maintenant : dans ce palier, bascule sur « Sans diacritiques » et relis l’histoire.',
         ],
         examples: [p('كَتَبَ', 'kataba', 'il a écrit — كتب'), p('كُتُبٌ', 'kutub', 'des livres — كتب'), p('كُتِبَ', 'kutiba', 'il a été écrit — كتب')],
       },
@@ -744,7 +744,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Sami vous interroge sur votre journée : répondez au passé.',
+      intro: 'Sami t’interroge sur ta journée : réponds au passé.',
       steps: [
         { bot: p('مَاذَا فَعَلْتِ أَمْسِ؟', 'mādhā faʿalti amsi ?', 'Qu’as-tu fait hier ?'), expected: ['ذهبت', 'عملت', 'قرات', 'اكلت', 'شربت', 'درست', 'نمت', 'رجعت', 'شاهدت', 'سبحت'], hint: p('ذَهَبْتُ إِلَى الْعَمَلِ.', 'dhahabtu ilā l-ʿamal.', 'Je suis allée au travail.') },
         { bot: p('مَتَى اسْتَيْقَظْتِ الْيَوْمَ؟', 'matā stayqaẓti l-yawm ?', 'Quand t’es-tu réveillée aujourd’hui ?'), expected: ['استيقظت', 'الساعه', 'في'], hint: p('اِسْتَيْقَظْتُ فِي السَّاعَةِ السَّابِعَةِ.', 'istayqaẓtu fī s-sāʿati s-sābiʿa.', 'Je me suis réveillée à sept heures.') },
@@ -881,7 +881,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Vous êtes au marché ; le vendeur s’adresse à vous.',
+      intro: 'Tu es au marché ; le vendeur s’adresse à toi.',
       steps: [
         { bot: p('أَهْلًا! مَاذَا تُرِيدِينَ؟', 'ahlan ! mādhā turīdīn ?', 'Bonjour ! Que voulez-vous ?'), expected: ['اريد', 'من فضلك'], hint: p('أُرِيدُ تُفَّاحًا، مِنْ فَضْلِكَ.', 'urīdu tuffāḥan, min faḍlik.', 'Je voudrais des pommes, s’il vous plaît.') },
         { bot: p('كَمْ كِيلُو تُرِيدِينَ؟', 'kam kīlū turīdīn ?', 'Combien de kilos voulez-vous ?'), expected: ['كيلو', 'واحد', 'اثنين', 'ثلاثه'], hint: p('كِيلُو وَاحِدٌ.', 'kīlū wāḥid.', 'Un kilo.') },
@@ -1026,7 +1026,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Vous entrez dans un restaurant ; le serveur vous accueille.',
+      intro: 'Tu entres dans un restaurant ; le serveur t’accueille.',
       steps: [
         { bot: p('مَسَاءُ الْخَيْرِ! كَمْ شَخْصًا؟', 'masā’u l-khayr ! kam shakhṣan ?', 'Bonsoir ! Combien de personnes ?'), expected: ['شخص', 'واحد', 'اثنين', 'ثلاثه', 'نحن'], hint: p('شَخْصَانِ، مِنْ فَضْلِكَ.', 'shakhṣān, min faḍlik.', 'Deux personnes, s’il vous plaît.') },
         { bot: p('مَاذَا تُرِيدِينَ أَنْ تَأْكُلِي؟', 'mādhā turīdīna an ta’kulī ?', 'Que voulez-vous manger ?'), expected: ['اريد', 'سمك', 'سلطه', 'حساء', 'لحم'], hint: p('أُرِيدُ السَّمَكَ، مِنْ فَضْلِكَ.', 'urīdu s-samak, min faḍlik.', 'Je voudrais le poisson, s’il vous plaît.') },
@@ -1111,7 +1111,7 @@ export const TIERS: Tier[] = [
     pronunciation: [
       {
         title: 'yu- ou ya- ? Le préfixe du présent',
-        paragraphs: ['Les formes II, III et IV prennent un préfixe en u (yu-, tu-, nu-, u-) ; toutes les autres un préfixe en a. Écoutez la différence :'],
+        paragraphs: ['Les formes II, III et IV prennent un préfixe en u (yu-, tu-, nu-, u-) ; toutes les autres un préfixe en a. Écoute la différence :'],
         examples: [
           p('يُدَرِّسُ', 'yudarrisu', 'il enseigne (II)'),
           p('يُسَاعِدُ', 'yusāʿidu', 'il aide (III)'),
@@ -1186,11 +1186,11 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Adam s’intéresse à votre apprentissage de l’arabe.',
+      intro: 'Adam s’intéresse à ton apprentissage de l’arabe.',
       steps: [
-        { bot: p('مُنْذُ مَتَى تَتَعَلَّمِينَ الْعَرَبِيَّةَ؟', 'mundhu matā tataʿallamīna l-ʿarabiyya ?', 'Depuis quand apprenez-vous l’arabe ?'), expected: ['منذ', 'اتعلم'], hint: p('أَتَعَلَّمُ الْعَرَبِيَّةَ مُنْذُ شَهْرٍ.', 'ataʿallamu l-ʿarabiyya mundhu shahr.', 'J’apprends l’arabe depuis un mois.') },
-        { bot: p('هَلْ تَسْتَعْمِلِينَ الْعَرَبِيَّةَ فِي عَمَلِكِ؟', 'hal tastaʿmilīna l-ʿarabiyya fī ʿamaliki ?', 'Utilisez-vous l’arabe dans votre travail ?'), expected: ['نعم', 'لا', 'استعمل'], hint: p('نَعَمْ، أَسْتَعْمِلُهَا مَعَ الْمَرْضَى.', 'naʿam, astaʿmiluhā maʿa l-marḍā.', 'Oui, je l’utilise avec les patients.') },
-        { bot: p('مَعَ مَنْ تَتَكَلَّمِينَ بِالْعَرَبِيَّةِ؟', 'maʿa man tatakallamīna bi-l-ʿarabiyya ?', 'Avec qui parlez-vous arabe ?'), expected: ['اتكلم', 'مع'], hint: p('أَتَكَلَّمُ مَعَ الْمَرْضَى وَالْأَصْدِقَاءِ.', 'atakallamu maʿa l-marḍā wa-l-aṣdiqā’.', 'Je parle avec les patients et les amis.') },
+        { bot: p('مُنْذُ مَتَى تَتَعَلَّمِينَ الْعَرَبِيَّةَ؟', 'mundhu matā tataʿallamīna l-ʿarabiyya ?', 'Depuis quand apprends-tu l’arabe ?'), expected: ['منذ', 'اتعلم'], hint: p('أَتَعَلَّمُ الْعَرَبِيَّةَ مُنْذُ شَهْرٍ.', 'ataʿallamu l-ʿarabiyya mundhu shahr.', 'J’apprends l’arabe depuis un mois.') },
+        { bot: p('هَلْ تَسْتَعْمِلِينَ الْعَرَبِيَّةَ فِي عَمَلِكِ؟', 'hal tastaʿmilīna l-ʿarabiyya fī ʿamaliki ?', 'Utilises-tu l’arabe dans ton travail ?'), expected: ['نعم', 'لا', 'استعمل'], hint: p('نَعَمْ، أَسْتَعْمِلُهَا مَعَ الْمَرْضَى.', 'naʿam, astaʿmiluhā maʿa l-marḍā.', 'Oui, je l’utilise avec les patients.') },
+        { bot: p('مَعَ مَنْ تَتَكَلَّمِينَ بِالْعَرَبِيَّةِ؟', 'maʿa man tatakallamīna bi-l-ʿarabiyya ?', 'Avec qui parles-tu arabe ?'), expected: ['اتكلم', 'مع'], hint: p('أَتَكَلَّمُ مَعَ الْمَرْضَى وَالْأَصْدِقَاءِ.', 'atakallamu maʿa l-marḍā wa-l-aṣdiqā’.', 'Je parle avec les patients et les amis.') },
       ],
     },
     dialect: [
@@ -1267,7 +1267,7 @@ export const TIERS: Tier[] = [
     pronunciation: [
       {
         title: 'La chadda des petites particules',
-        paragraphs: ['إِنَّ, أَنَّ, لَكِنَّ, لِأَنَّ portent toutes une chadda sur le ن : appuyez-la nettement, c’est elle qui les distingue de إِنْ (« si ») ou أَنْ (« que » devant un verbe).'],
+        paragraphs: ['إِنَّ, أَنَّ, لَكِنَّ, لِأَنَّ portent toutes une chadda sur le ن : appuie-la nettement, c’est elle qui les distingue de إِنْ (« si ») ou أَنْ (« que » devant un verbe).'],
         examples: [p('إِنَّ', 'inna', 'certes'), p('إِنْ', 'in', 'si'), p('أَنَّ', 'anna', 'que (+ nom)'), p('أَنْ', 'an', 'que (+ verbe)')],
       },
     ],
@@ -1333,7 +1333,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Sami vous interroge sur votre enfance et votre opinion.',
+      intro: 'Sami t’interroge sur ton enfance et ton opinion.',
       steps: [
         { bot: p('مَاذَا كُنْتِ تُحِبِّينَ عِنْدَمَا كُنْتِ صَغِيرَةً؟', 'mādhā kunti tuḥibbīna ʿindamā kunti ṣaghīra ?', 'Qu’aimais-tu quand tu étais petite ?'), expected: ['كنت', 'احب'], hint: p('كُنْتُ أُحِبُّ الْبَحْرَ.', 'kuntu uḥibbu l-baḥr.', 'J’aimais la mer.') },
         { bot: p('مَا رَأْيُكِ فِي تَعَلُّمِ اللَّهَجَاتِ؟', 'mā ra’yuki fī taʿallumi l-lahajāt ?', 'Que penses-tu de l’apprentissage des dialectes ?'), expected: ['رايي', 'اعتقد', 'اظن', 'مهم', 'مفيد'], hint: p('فِي رَأْيِي، هُوَ مُفِيدٌ جِدًّا.', 'fī ra’yī, huwa mufīdun jiddan.', 'À mon avis, c’est très utile.') },
@@ -1429,8 +1429,8 @@ export const TIERS: Tier[] = [
       {
         title: 'Lire sans voyelles : la méthode',
         paragraphs: [
-          'Face à un mot non vocalisé : 1. repérez les lettres ajoutées (سَأَلْتُمُونِيهَا) pour trouver la racine ; 2. reconnaissez le schème ; 3. vérifiez que le sens convient à la phrase.',
-          'Avec la pratique, l’œil lit des mots entiers, comme vous lisez « jrnl » pour « journal ».',
+          'Face à un mot non vocalisé : 1. repère les lettres ajoutées (سَأَلْتُمُونِيهَا) pour trouver la racine ; 2. reconnais le schème ; 3. vérifie que le sens convient à la phrase.',
+          'Avec la pratique, l’œil lit des mots entiers, comme tu lis « jrnl » pour « journal ».',
         ],
         examples: [p('مستشفى', 'mustashfā', 'm-s-t + ش ف ي : un lieu (forme X)'), p('تم الإعلان', 'tamma l-iʿlān', 'l’annonce a été faite (maṣdar de forme IV)')],
       },
@@ -1483,7 +1483,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Un journaliste vous interroge sur votre hôpital. Répondez avec les tournures de la presse.',
+      intro: 'Un journaliste t’interroge sur ton hôpital. Réponds avec les tournures de la presse.',
       steps: [
         { bot: p('مَتَى تَمَّ افْتِتَاحُ الْقِسْمِ؟', 'matā tamma ftitāḥu l-qism ?', 'Quand le service a-t-il été ouvert ?'), expected: ['تم', 'افتتاح', 'امس', 'منذ', 'في'], hint: p('تَمَّ افْتِتَاحُهُ مُنْذُ شَهْرٍ.', 'tamma ftitāḥuhu mundhu shahr.', 'Il a été ouvert il y a un mois.') },
         { bot: p('كَمْ مَرِيضًا تَسْتَقْبِلُونَ يَوْمِيًّا؟', 'kam marīḍan tastaqbilūna yawmiyyan ?', 'Combien de patients accueillez-vous par jour ?'), expected: ['نستقبل', 'مريض', 'مئه', 'خمسين', 'حوالي'], hint: p('نَسْتَقْبِلُ حَوَالَيْ مِئَةِ مَرِيضٍ.', 'nastaqbilu ḥawālay mi’ati marīḍ.', 'Nous accueillons environ cent patients.') },
@@ -1561,7 +1561,7 @@ export const TIERS: Tier[] = [
     pronunciation: [
       {
         title: 'Le rythme de l’argumentation',
-        paragraphs: ['À l’oral soutenu, on marque une légère pause après chaque connecteur, et l’on fait entendre la terminaison des mots qui le précèdent. Écoutez :'],
+        paragraphs: ['À l’oral soutenu, on marque une légère pause après chaque connecteur, et l’on fait entendre la terminaison des mots qui le précèdent. Écoute :'],
         examples: [
           p('أَوَّلًا، اَلنَّوْمُ ضَرُورِيٌّ.', 'awwalan, an-nawmu ḍarūrī.', 'Premièrement, le sommeil est indispensable.'),
           p('بِالْإِضَافَةِ إِلَى ذَلِكَ، يَجِبُ أَنْ نَأْكُلَ جَيِّدًا.', 'bi-l-iḍāfati ilā dhālik, yajibu an na’kula jayyidan.', 'De plus, il faut bien manger.'),
@@ -1572,7 +1572,7 @@ export const TIERS: Tier[] = [
       {
         title: 'Construire un paragraphe argumenté',
         paragraphs: [
-          'Le paragraphe arabe soutenu aime les phrases longues, reliées par وَ et فَـ, là où le français mettrait des points. N’ayez pas peur d’enchaîner : c’est le style attendu.',
+          'Le paragraphe arabe soutenu aime les phrases longues, reliées par وَ et فَـ, là où le français mettrait des points. N’aie pas peur d’enchaîner : c’est le style attendu.',
           'Plan type : une thèse (أَرَى أَنَّ…), deux arguments (أَوَّلًا… ثَانِيًا…), une concession (صَحِيحٌ أَنَّ… لَكِنَّ…), une conclusion (فِي الْخِتَامِ…).',
         ],
         examples: [p('صَحِيحٌ أَنَّ الْعِلَاجَ مُهِمٌّ، لَكِنَّ الْوِقَايَةَ أَهَمُّ.', 'ṣaḥīḥun anna l-ʿilāja muhimm, lākinna l-wiqāyata ahamm.', 'Certes, le traitement est important, mais la prévention l’est davantage.')],
@@ -1628,7 +1628,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Sami lance le débat. Argumentez avec les connecteurs du palier.',
+      intro: 'Sami lance le débat. Argumente avec les connecteurs du palier.',
       steps: [
         { bot: p('مَا هُوَ أَهَمُّ شَيْءٍ لِلصِّحَّةِ فِي رَأْيِكِ؟', 'mā huwa ahammu shay’in li-ṣ-ṣiḥḥa fī ra’yiki ?', 'Selon toi, quelle est la chose la plus importante pour la santé ?'), expected: ['اهم', 'النوم', 'الرياضه', 'الوقايه', 'اري', 'رايي'], hint: p('أَرَى أَنَّ النَّوْمَ أَهَمُّ شَيْءٍ.', 'arā anna n-nawma ahammu shay’.', 'J’estime que le sommeil est la chose la plus importante.') },
         { bot: p('لِمَاذَا؟ أَعْطِينِي حُجَّةً.', 'limādhā ? aʿṭīnī ḥujja.', 'Pourquoi ? Donne-moi un argument.'), expected: ['لان', 'اولا', 'اذا', 'لو'], hint: p('لِأَنَّ الْجِسْمَ يَحْتَاجُ إِلَى الرَّاحَةِ.', 'li-anna l-jisma yaḥtāju ilā r-rāḥa.', 'Parce que le corps a besoin de repos.') },
@@ -1706,7 +1706,7 @@ export const TIERS: Tier[] = [
     pronunciation: [
       {
         title: 'Lire en prose soutenue',
-        paragraphs: ['En lecture littéraire, on prononce les finales de cas et de mode, sauf à la pause. Écoutez la musique des accusatifs en -an qui ponctuent la phrase :'],
+        paragraphs: ['En lecture littéraire, on prononce les finales de cas et de mode, sauf à la pause. Écoute la musique des accusatifs en -an qui ponctuent la phrase :'],
         examples: [
           p('سَارَتْ وَحِيدَةً عَلَى الشَّاطِئِ', 'sārat waḥīdatan ʿalā sh-shāṭi’', 'elle marcha seule sur la plage'),
           p('وَابْتَسَمَ الْبَحْرُ ابْتِسَامًا خَفِيفًا', 'wa-btasama l-baḥru btisāman khafīfan', 'et la mer sourit d’un sourire léger'),
@@ -1717,8 +1717,8 @@ export const TIERS: Tier[] = [
       {
         title: 'Imiter une phrase d’auteur',
         paragraphs: [
-          'Un exercice classique consiste à reprendre une phrase et à n’en changer que les mots, en gardant sa construction. Prenez « عَادَ الْبَحَّارُ سَالِمًا » et remplacez le sujet et le ḥāl : عَادَتِ الطَّبِيبَةُ مُتْعَبَةً, « la médecin rentra fatiguée ».',
-          'Écrivez ensuite trois phrases sur votre journée avec un ḥāl et un complément absolu.',
+          'Un exercice classique consiste à reprendre une phrase et à n’en changer que les mots, en gardant sa construction. Prends « عَادَ الْبَحَّارُ سَالِمًا » et remplace le sujet et le ḥāl : عَادَتِ الطَّبِيبَةُ مُتْعَبَةً, « la médecin rentra fatiguée ».',
+          'Écris ensuite trois phrases sur ta journée avec un ḥāl et un complément absolu.',
         ],
         examples: [p('عَادَتِ الطَّبِيبَةُ مُتْعَبَةً', 'ʿādati ṭ-ṭabībatu mutʿabatan', 'la médecin rentra fatiguée')],
       },
@@ -1771,7 +1771,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Layla vous invite à parler de littérature. Soignez la langue.',
+      intro: 'Layla t’invite à parler de littérature. Soigne la langue.',
       steps: [
         { bot: p('مَا الْكِتَابُ الَّذِي لَنْ تَنْسَيْهِ أَبَدًا؟', 'mā l-kitābu lladhī lan tansayhi abadan ?', 'Quel est le livre que vous n’oublierez jamais ?'), expected: ['لن انسي', 'كتاب', 'روايه'], hint: p('لَنْ أَنْسَى رِوَايَةَ «اَلْأَمِيرُ الصَّغِيرُ».', 'lan ansā riwāyata « al-amīru ṣ-ṣaghīr ».', 'Je n’oublierai jamais « Le Petit Prince ».') },
         { bot: p('كَيْفَ قَرَأْتِهِ أَوَّلَ مَرَّةٍ؟', 'kayfa qara’tihi awwala marra ?', 'Comment l’avez-vous lu la première fois ?'), expected: ['قراته', 'وحيده', 'صغيره', 'سعيده'], hint: p('قَرَأْتُهُ صَغِيرَةً، وَحِيدَةً فِي غُرْفَتِي.', 'qara’tuhu ṣaghīratan, waḥīdatan fī ghurfatī.', 'Je l’ai lu enfant, seule dans ma chambre.') },
@@ -1847,7 +1847,7 @@ export const TIERS: Tier[] = [
     pronunciation: [
       {
         title: 'Changer de voix selon le registre',
-        paragraphs: ['Comparez la même idée, d’abord en standard soutenu, puis telle qu’on la dirait à un patient levantin. Le rythme, les voyelles et même les consonnes changent (ق devient souvent un coup de glotte au Levant).'],
+        paragraphs: ['Compare la même idée, d’abord en standard soutenu, puis telle qu’on la dirait à un patient levantin. Le rythme, les voyelles et même les consonnes changent (ق devient souvent un coup de glotte au Levant).'],
         examples: [
           p('هَلْ تَشْعُرُ بِأَلَمٍ؟', 'hal tashʿuru bi-alam ?', 'avez-vous mal ? (standard)'),
           p('عَمْ يُوجَعَك شِي؟', 'ʿam yūjaʿak shi ?', 'tu as mal quelque part ? (levantin)'),
@@ -1860,7 +1860,7 @@ export const TIERS: Tier[] = [
         title: 'La lettre officielle',
         paragraphs: [
           'Structure attendue : en-tête (حَضْرَةَ… الْمُحْتَرَمِ), salutation d’ouverture (تَحِيَّةً طَيِّبَةً وَبَعْدُ), objet (اَلْمَوْضُوعُ: …), corps, formule de clôture, signature avec titre.',
-          'L’histoire de ce palier en donne un modèle complet : relisez-la comme un gabarit.',
+          'L’histoire de ce palier en donne un modèle complet : relis-la comme un gabarit.',
         ],
         examples: [p('اَلْمَوْضُوعُ: طَلَبُ إِجَازَةٍ', 'al-mawḍūʿ : ṭalabu ijāza', 'Objet : demande de congé')],
       },
@@ -1914,7 +1914,7 @@ export const TIERS: Tier[] = [
       ],
     },
     conversation: {
-      intro: 'Le directeur vous appelle. Restez dans le registre soutenu.',
+      intro: 'Le directeur t’appelle. Reste dans le registre soutenu.',
       steps: [
         { bot: p('صَبَاحُ الْخَيْرِ يَا دُكْتُورَة، هَلْ وَصَلَتْكِ رِسَالَتِي؟', 'ṣabāḥu l-khayr yā duktūra, hal waṣalatki risālatī ?', 'Bonjour docteure, avez-vous reçu ma lettre ?'), expected: ['نعم', 'وصلتني', 'شكرا'], hint: p('نَعَمْ، وَصَلَتْنِي، شُكْرًا جَزِيلًا.', 'naʿam, waṣalatnī, shukran jazīlan.', 'Oui, je l’ai reçue, merci beaucoup.') },
         { bot: p('هَلْ يُمْكِنُكِ الْحُضُورُ إِلَى الِاجْتِمَاعِ غَدًا؟', 'hal yumkinuki l-ḥuḍūru ilā l-ijtimāʿi ghadan ?', 'Pouvez-vous assister à la réunion demain ?'), expected: ['يسعدني', 'نعم', 'للاسف', 'غير ممكن', 'لست'], hint: p('يُسْعِدُنِي ذَلِكَ.', 'yusʿidunī dhālik.', 'Avec plaisir.') },

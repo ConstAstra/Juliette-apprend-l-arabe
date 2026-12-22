@@ -32,7 +32,7 @@ export function DailyGoal() {
         <div className="min-w-0 flex-1">
           <div className="text-xs tracking-[0.15em] text-lueur-300 uppercase">Objectif du jour</div>
           <div className="font-display text-2xl text-or-300 tabular-nums">{today} / {goal} XP</div>
-          <div className="muted text-sm">{reached ? 'Atteint ✦ la nuit vous appartient.' : `Encore ${goal - today} XP pour l’atteindre.`}</div>
+          <div className="muted text-sm">{reached ? 'Atteint ✦ la nuit t’appartient.' : `Encore ${goal - today} XP pour l’atteindre.`}</div>
           <div className="muted text-sm tabular-nums">Série : {days} jour{days > 1 ? 's' : ''} d’affilée</div>
         </div>
       </div>

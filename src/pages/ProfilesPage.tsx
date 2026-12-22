@@ -159,14 +159,14 @@ export function ProfilesPage() {
           <input type="range" min={0.5} max={1.2} step={0.05} value={settings.speechRate} onChange={(e) => updateSettings({ speechRate: Number(e.target.value) })} className="w-full" />
         </label>
         <p className="muted text-sm">
-          Synthèse vocale : {canSpeak() ? (hasArabicVoice() ? 'voix arabe disponible ✓' : 'aucune voix arabe détectée — installez-en une dans les réglages de l’appareil') : 'non prise en charge'}.
+          Synthèse vocale : {canSpeak() ? (hasArabicVoice() ? 'voix arabe disponible ✓' : 'aucune voix arabe détectée — installes-en une dans les réglages de l’appareil') : 'non prise en charge'}.
           {' '}Reconnaissance vocale : {canListen() ? 'disponible ✓' : 'non prise en charge par ce navigateur (la saisie au clavier reste possible)'}.
         </p>
       </section>
 
       <section className="card space-y-3">
         <h2 className="font-bold">Sauvegarde</h2>
-        <p className="muted text-sm">Exportez toutes les données (profils et progression) dans un fichier, pour les restaurer ici ou sur un autre appareil.</p>
+        <p className="muted text-sm">Exporte toutes les données (profils et progression) dans un fichier, pour les restaurer ici ou sur un autre appareil.</p>
         <div className="flex flex-wrap gap-2">
           <button className="btn-soft" onClick={downloadBackup}>⬇️ Exporter</button>
           <button className="btn-soft" onClick={() => fileRef.current?.click()}>⬆️ Restaurer</button>

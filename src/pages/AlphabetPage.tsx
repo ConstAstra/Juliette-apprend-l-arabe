@@ -17,7 +17,7 @@ export function AlphabetPage() {
       <div>
         <h1 className="text-2xl font-extrabold">L’alphabet arabe</h1>
         <p className="muted">
-          28 lettres, lues de droite à gauche. Chacune change de forme selon sa place dans le mot : choisissez une position pour comparer.
+          28 lettres, lues de droite à gauche. Chacune change de forme selon sa place dans le mot : choisis une position pour comparer.
         </p>
       </div>
 

@@ -16,7 +16,7 @@ export function ExpressionsPage() {
       <Link to="/" className="muted text-sm">← Accueil</Link>
       <div>
         <h1 className="text-2xl">Le carnet d’expressions</h1>
-        <p className="muted">Une nouvelle expression se révèle chaque jour sur l’accueil. Elles rejoignent aussi vos révisions de vocabulaire.</p>
+        <p className="muted">Une nouvelle expression se révèle chaque jour sur l’accueil. Elles rejoignent aussi tes révisions de vocabulaire.</p>
       </div>
       <div className="space-y-1">
         <div className="flex justify-between text-sm"><span className="text-or-300">{found.length} découverte{found.length > 1 ? 's' : ''}</span><span className="muted">{hidden} encore voilée{hidden > 1 ? 's' : ''}</span></div>
@@ -38,7 +38,7 @@ export function ExpressionsPage() {
             <p className="voile font-arabic text-2xl text-or-300">كَلِمَاتٌ تَنْتَظِرُ</p>
           </div>
         ))}
-        {hidden > 0 && <p className="muted text-center text-sm">Revenez demain pour lever un nouveau voile.</p>}
+        {hidden > 0 && <p className="muted text-center text-sm">Reviens demain pour lever un nouveau voile.</p>}
       </div>
     </div>
   )

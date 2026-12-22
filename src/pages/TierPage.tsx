@@ -120,7 +120,7 @@ export function TierPage() {
         {isDone ? (
           <span className="font-semibold text-lueur-400">✓ Section terminée</span>
         ) : selfValidating ? (
-          <span className="muted text-sm">{active.id === 'grammaire' ? 'Réussissez le quiz pour valider.' : 'Menez la conversation à son terme pour valider.'}</span>
+          <span className="muted text-sm">{active.id === 'grammaire' ? 'Réussis le quiz pour valider.' : 'Mène la conversation à son terme pour valider.'}</span>
         ) : (
           <button className="btn-soft" onClick={complete}>J’ai terminé (+10 XP)</button>
         )}

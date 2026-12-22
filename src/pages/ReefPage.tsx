@@ -5,6 +5,7 @@ import { Pearl } from '../components/Pearl'
 import { ReefGuide } from '../components/ReefGuide'
 import { ReefScene } from '../components/ReefScene'
 import { SpeakButton } from '../components/SpeakButton'
+import { GuideButton } from '../components/GuideButton'
 import { NextAnimal } from '../components/NextAnimal'
 import { AVATARS, type SeaAvatar } from '../data/avatars'
 import { TREASURES } from '../data/treasures'
@@ -48,7 +49,7 @@ export function ReefPage() {
               <div className="text-sm"><i>{met.tr}</i> · {met.fr}</div>
             </div>
           ) : (
-            <span className="block w-fit max-w-[62%] rounded-2xl bg-nuit/60 px-3 py-1.5 text-sm backdrop-blur">Touchez un animal : il vous dira son nom</span>
+            <span className="block w-fit max-w-[62%] rounded-2xl bg-nuit/60 px-3 py-1.5 text-sm backdrop-blur">Touche un animal : il te dira son nom</span>
           )}
         </div>
       </div>
@@ -56,10 +57,11 @@ export function ReefPage() {
         <div>
           <h1 className="text-2xl">Mon récif</h1>
 <p className="muted text-sm">{present} animaux sur {AVATARS.length}. Chaque niveau en attire un, chaque leçon fait pousser une algue ou un corail.</p>
-          <button type="button" onClick={() => setParams({ guide: '1' }, { replace: true })} className="min-h-11 text-sm text-lueur-300 underline underline-offset-4">Comment ça marche ?</button>
         </div>
         <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-or-400/50 px-3 py-1.5 font-display text-lg text-or-300 tabular-nums"><Pearl className="size-5" /> {pearls}</span>
       </div>
+
+      <GuideButton className="w-full" />
 
       <section className="card"><NextAnimal /></section>
 

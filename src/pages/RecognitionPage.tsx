@@ -58,7 +58,7 @@ export function RecognitionPage() {
         <h1 className="text-2xl font-extrabold">
           {score} / {questions.length}
         </h1>
-        <p>{score === questions.length ? 'Parfait, mabrūk !' : score >= 7 ? 'Très bien, continuez ainsi !' : 'C’est en répétant qu’on retient.'}</p>
+        <p>{score === questions.length ? 'Parfait, mabrūk !' : score >= 7 ? 'Très bien, continue ainsi !' : 'C’est en répétant qu’on retient.'}</p>
         <div className="flex justify-center gap-2">
           <Link to="/alphabet" className="btn-soft">Alphabet</Link>
           <button className="btn-primary" onClick={restart}>Rejouer</button>
@@ -104,7 +104,7 @@ export function RecognitionPage() {
           </>
         ) : (
           <>
-            <p className="muted text-sm">Trouvez la lettre :</p>
+            <p className="muted text-sm">Trouve la lettre :</p>
             <p className="my-3 text-3xl font-extrabold">{q.letter.name}</p>
             <p className="muted text-sm">son « {q.letter.translit} »</p>
           </>

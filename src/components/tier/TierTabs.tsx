@@ -45,7 +45,7 @@ export function GrammarTab({ tier, onQuizDone }: { tier: Tier; onQuizDone: (scor
       {tier.grammar.lessons.map((l) => (
         <LessonView key={l.title} lesson={l} />
       ))}
-      <h3 className="text-lg font-bold">Vérifiez vos acquis</h3>
+      <h3 className="text-lg font-bold">Vérifie tes acquis</h3>
       <Quiz questions={tier.grammar.quiz} onFinish={onQuizDone} />
     </div>
   )

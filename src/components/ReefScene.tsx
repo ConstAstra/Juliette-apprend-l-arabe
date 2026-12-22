@@ -10,7 +10,7 @@ const WALKERS = ['crabe', 'coquillage', 'homard', 'crevette']
 const DRIFTERS = ['meduse', 'hippocampe', 'pieuvre']
 /** Largeur de chaque animal, en pourcentage de la scène. */
 const WIDTH: Record<string, number> = {
-  'baleine-bleue': 38, baleine: 34, orque: 29, requin: 27, narval: 25, dugong: 24, raie: 23, espadon: 23, dauphin: 21, phoque: 18,
+  'baleine-bleue': 38, baleine: 34, cachalot: 33, orque: 29, requin: 27, narval: 25, dugong: 24, raie: 23, espadon: 23, dauphin: 21, phoque: 18,
   tortue: 17, calamar: 16, pieuvre: 14, manchot: 14, meduse: 14, globe: 12, poisson: 11, clown: 10, hippocampe: 11,
 }
 
