@@ -60,6 +60,7 @@ export function AvatarPage() {
             Prochain animal au niveau {next.level} (vous êtes niveau {level}). Chaque leçon, révision ou exercice rapporte de l’XP.
           </p>
         )}
+        <Link to="/recif?guide=1" className="mb-2 inline-flex min-h-11 items-center text-sm text-lueur-300 underline underline-offset-4">Comment marche l’aquarium ?</Link>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {AVATARS.map((a) => {
             const open = a.level <= level

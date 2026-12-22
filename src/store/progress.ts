@@ -80,6 +80,8 @@ export interface ProgressData {
   /** Trésors posés dans le récif. */
   reef: string[]
   daily: DailyState
+  /** Le guide du récif a été lu ou passé. */
+  reefGuideSeen: boolean
   settings: Settings
 }
 
@@ -102,6 +104,7 @@ interface ProgressActions {
   bump: (event: DailyEvent, value?: number) => void
   claimQuest: (id: string, pearls: number) => void
   buyTreasure: (id: string, price: number) => void
+  markReefGuideSeen: () => void
   updateSettings: (patch: Partial<Settings>) => void
   reset: () => void
 }
@@ -125,6 +128,7 @@ export const INITIAL_PROGRESS: ProgressData = {
   pearls: 15,
   reef: [],
   daily: { date: '', counts: {}, claimed: [] },
+  reefGuideSeen: false,
   settings: { tashkeel: true, translit: true, speechRate: 0.85, dailyGoal: 30, sounds: true },
 }
 
@@ -231,6 +235,7 @@ export const useProgress = create<ProgressData & ProgressActions>()(
         set({ placement: { level, date: todayKey() } })
         get().addXp(10)
       },
+      markReefGuideSeen: () => set({ reefGuideSeen: true }),
       updateSettings: (patch) => set({ settings: { ...get().settings, ...patch } }),
       reset: () => set({ ...INITIAL_PROGRESS }),
     }),
