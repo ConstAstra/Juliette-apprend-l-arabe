@@ -24,13 +24,13 @@ const STEPS: { ar: string; title: string; art: ReactNode; text: ReactNode }[] = 
     ar: 'أَهْلًا!',
     title: 'Voici votre récif',
     art: <><SeaAnimal id="tortue" className="plonge w-24" /><SeaAnimal id="poisson" className="flotte w-16" /></>,
-    text: <p>Ce coin de mer est à vous. Plus vous apprenez, plus il se peuple. Levez les yeux : le ciel suit l’heure, et la lune est celle de ce soir.</p>,
+    text: <p>Ce coin de mer est à vous. Plus vous apprenez, plus il se peuple. Levez les yeux&nbsp;: le ciel suit l’heure, et la lune est celle de ce soir.</p>,
   },
   {
     ar: 'حَيَوَانَاتٌ',
     title: 'Un animal par niveau',
     art: <><SeaAnimal id="pieuvre" className="flotte w-20" /><span className="text-2xl text-or-400" aria-hidden>→</span><SeaAnimal id="requin" silhouette className="flotte w-24" /></>,
-    text: <p>Chaque réponse juste, chaque leçon rapporte de l’XP. Un niveau de plus, et un nouvel animal arrive, jusqu’au niveau 20. Touchez-en un : il vous dira son nom en arabe.</p>,
+    text: <p>Chaque réponse juste, chaque leçon rapporte de l’XP. Un niveau de plus, et un nouvel animal arrive, jusqu’au niveau 20. Touchez-en un&nbsp;: il vous dira son nom en arabe.</p>,
   },
   {
     ar: 'مَرْجَانٌ',
@@ -46,7 +46,7 @@ const STEPS: { ar: string; title: string; art: ReactNode; text: ReactNode }[] = 
         <path d="M4 76H156" stroke="#c9a877" strokeLinecap="round" strokeWidth="6" />
       </svg>
     ),
-    text: <p>Chaque nouvelle leçon du jour fait sortir une pousse du sable : deux algues, puis un corail, jusqu’à tapisser le fond.</p>,
+    text: <p>Chaque nouvelle leçon du jour fait sortir une pousse du sable&nbsp;: deux algues, puis un corail, jusqu’à tapisser le fond.</p>,
   },
   {
     ar: 'لُؤْلُؤٌ',
@@ -64,7 +64,7 @@ const STEPS: { ar: string; title: string; art: ReactNode; text: ReactNode }[] = 
     ar: 'كَنْزٌ',
     title: 'Offrez-vous des trésors',
     art: <><Treasure id="lanterne" /><Treasure id="coffre" /></>,
-    text: <p>Sous le récif, choisissez un trésor et touchez « Poser ». Il rejoint la scène, et il y reste. Du plus modeste, l’étoile de mer, au plus fier, le phare.</p>,
+    text: <p>Sous le récif, choisissez un trésor et touchez «&nbsp;Poser&nbsp;». Il rejoint la scène, et il y reste. Du plus modeste, l’étoile de mer, au plus fier, le phare.</p>,
   },
 ]
 
@@ -101,7 +101,7 @@ export function ReefGuide({ onClose }: { onClose: () => void }) {
         </div>
         <div className="flex gap-2">
           {i > 0 && <button type="button" className="btn-soft" onClick={() => setI(i - 1)}>Retour</button>}
-          <button ref={button} type="button" className="btn-primary flex-1" onClick={() => (last ? onClose() : setI(i + 1))}>{last ? 'Plonger !' : 'Suivant'}</button>
+          <button ref={button} type="button" className="btn-primary flex-1" onClick={() => (last ? onClose() : setI(i + 1))}>{last ? 'Plonger\u00a0!' : 'Suivant'}</button>
         </div>
       </div>
     </div>,
