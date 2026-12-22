@@ -27,6 +27,8 @@ export interface Word extends Phrase {
 
 export interface VocabTheme {
   id: string
+  /** Mot arabe du médaillon de la fiche. */
+  ar: string
   title: string
   emoji: string
   words: Word[]
@@ -112,6 +114,8 @@ export interface GrammarCard {
 
 export interface RefSheet {
   id: string
+  /** Mot arabe du médaillon de la fiche. */
+  ar: string
   title: string
   emoji: string
   intro: string

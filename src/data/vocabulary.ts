@@ -10,6 +10,7 @@ const words = (prefix: string, raw: Raw[]): Word[] =>
 export const JULIETTE_THEMES: VocabTheme[] = [
   {
     id: 'animaux-marins',
+    ar: 'بَحْر',
     title: 'Animaux marins',
     emoji: '🐬',
     note: 'Beaucoup de noms se forment avec بَحْر (baḥr, « mer ») : l’étoile de mer est littéralement « l’étoile de la mer ».',
@@ -34,6 +35,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
   },
   {
     id: 'sports-voile',
+    ar: 'شِرَاع',
     title: 'Sports à voile',
     emoji: '⛵',
     note: 'شِرَاع (shirāʿ, « la voile ») donne l’adjectif شِرَاعِيّ (shirāʿī, « à voile ») : قَارِبٌ شِرَاعِيٌّ, un bateau à voile.',
@@ -60,6 +62,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
   },
   {
     id: 'alcool-cocktails',
+    ar: 'كَأْس',
     title: 'Alcool et cocktails',
     emoji: '🍹',
     note: 'Pour trinquer, on dit فِي صِحَّتِكَ (à un homme) ou فِي صِحَّتِكِ (à une femme) : « à ta santé ». Beaucoup de noms de cocktails sont simplement empruntés.',
@@ -87,6 +90,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
   },
   {
     id: 'ecriture-lecture',
+    ar: 'قَلَم',
     title: 'Écriture et lecture',
     emoji: '✒️',
     note: 'Remarquez la racine ك ت ب (k-t-b, « écrire ») : كِتَاب (livre), كَاتِب (écrivain), مَكْتَبَة (bibliothèque), كِتَابَة (écriture). C’est le principe des racines trilitères.',
@@ -119,6 +123,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
   },
   {
     id: 'jeux-de-societe',
+    ar: 'نَرْد',
     title: 'Jeux de société',
     emoji: '🎲',
     note: 'Les échecs sont arrivés en Europe par le monde arabe, et leur vocabulaire en garde la trace : « échec et mat » vient de شَاهْ مَاتْ (shāh māt), « le roi est mort » ; la dame était le vizir (وَزِيرٌ) ; et le fou, un éléphant (فِيلٌ), d’où l’espagnol « alfil ». Au Levant comme en Égypte, on joue surtout au backgammon, appelé طَاوِلَةٌ (ṭāwla, « la table »).',
@@ -174,6 +179,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
   },
   {
     id: 'signes-zodiaque',
+    ar: 'بُرْج',
     title: 'Les signes du zodiaque',
     emoji: '✨',
     note: 'Le zodiaque se dit مِنْطَقَةُ الْبُرُوجِ, et un signe بُرْجٌ, mot qui désigne aussi une tour : chaque signe était une « tour » du ciel. Le ciel garde la mémoire des astronomes arabes : Aldébaran (اَلدَّبَرَانُ, « la suivante »), Fomalhaut (فَمُ الْحُوتِ, « la bouche du poisson »), Deneb (ذَنَبٌ, « la queue »). Pour le plaisir des mots : l’astrologie (اَلتَّنْجِيمُ) n’est pas une science, contrairement à l’astronomie (عِلْمُ الْفَلَكِ), où ces savants ont excellé.',
@@ -203,6 +209,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
   },
   {
     id: 'plongee',
+    ar: 'غَوْص',
     title: 'La plongée',
     emoji: '🤿',
     note: 'La mer Rouge (اَلْبَحْرُ الْأَحْمَرُ), de Dahab à Aqaba, compte parmi les plus beaux sites de plongée du monde. Et bien avant les bouteilles, les plongeurs du Golfe descendaient en apnée chercher les perles : on appelait cela غَوْصُ اللُّؤْلُؤِ, « la plongée des perles ».',
@@ -249,6 +256,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
   },
   {
     id: 'velo',
+    ar: 'عَجَلَة',
     title: 'Le vélo',
     emoji: '🚲',
     note: 'En arabe standard, le vélo est la دَرَّاجَةٌ هَوَائِيَّةٌ, « la roulante à air ». Dans la rue, on entend plutôt بِسِكْلِيت (bisiklēt) au Levant, عَجَلَة (ʿagala, « la roue ») en Égypte et بِشْكْلِيطَة (bishklīṭa) au Maroc, tous deux venus du français « bicyclette ».',
@@ -278,6 +286,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
   },
   {
     id: 'crepes',
+    ar: 'كْرِيب',
     title: 'Les crêpes',
     emoji: '🥞',
     note: 'Le monde arabe a ses propres crêpes : le بَغْرِيرٌ (baghrīr) marocain, « la crêpe aux mille trous », qu’on arrose de beurre fondu et de miel ; le مْسَمَّنٌ (msemmen), feuilleté et plié en carré ; et au Levant les قَطَايِفُ (qaṭāyif), petites crêpes fourrées de noix ou de crème, puis refermées en demi-lune.',
@@ -307,6 +316,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
   },
   {
     id: 'fromage',
+    ar: 'جُبْن',
     title: 'Le fromage',
     emoji: '🧀',
     note: 'En arabe standard, on dit جُبْنٌ ; dans les dialectes, جُبْنَة (gibna en Égypte). Le Levant a ses fromages célèbres : la لَبْنَةٌ (labné, yaourt égoutté), l’عَكَّاوِي (akkawi, de la ville d’Acre), le نَابُلْسِي (de Naplouse), le حَلُّومٌ (halloumi) qui grille sans fondre, et le fromage tressé, جُبْنَةُ الشِّلَلِ. Et la célèbre كُنَافَةٌ est une pâtisserie… au fromage fondu !',
@@ -341,6 +351,7 @@ export const JULIETTE_THEMES: VocabTheme[] = [
 export const MEDICAL_THEMES: VocabTheme[] = [
   {
     id: 'corps',
+    ar: 'جِسْم',
     title: 'Le corps',
     emoji: '🫀',
     note: 'Pour situer une douleur : « j’ai mal à… » se dit … يُؤْلِمُنِي (« … me fait mal ») avec le possessif ـِي : رَأْسِي يُؤْلِمُنِي, « ma tête me fait mal ».',
@@ -377,6 +388,7 @@ export const MEDICAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'symptomes',
+    ar: 'أَلَم',
     title: 'Maux et symptômes',
     emoji: '🤒',
     note: 'أَلَمٌ (alam) est le terme soutenu pour « douleur » ; وَجَعٌ (wajaʿ) est plus courant, et c’est lui qu’on retrouve dans les dialectes.',
@@ -410,6 +422,7 @@ export const MEDICAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'maladies',
+    ar: 'مَرَض',
     title: 'Les maladies',
     emoji: '🩺',
     note: 'Attention : سَرَطَانٌ (saraṭān) désigne à la fois le cancer et le crabe — comme en français, d’ailleurs, où « cancer » vient du latin pour « crabe ».',
@@ -439,6 +452,7 @@ export const MEDICAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'consultation',
+    ar: 'طَبِيب',
     title: 'La consultation',
     emoji: '🏥',
     note: 'Les formules sont celles du médecin, c’est-à-dire les vôtres. On appelle volontiers un médecin الدُّكْتُور / الدُّكْتُورَة (« docteur »). Les questions sont données au masculin. À une patiente, la terminaison change : أَيْنَ يُؤْلِمُكِ؟ (yu’limuki), هَلْ تَأْخُذِينَ دَوَاءً؟ Et à tout malade, souhaitez سَلَامَتَكَ / سَلَامَتَكِ, « prompt rétablissement » : c’est la formule de réconfort la plus répandue.',
@@ -493,6 +507,7 @@ export const MEDICAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'plaintes-patients',
+    ar: 'شَكْوَى',
     title: 'Ce que disent les patients',
     emoji: '🗣️',
     note: 'Hors arabe standard : la plupart des patients décriront leurs maux dans leur dialecte. Voici les plaintes les plus fréquentes, d’abord en arabe standard, puis telles qu’on les entend en Égypte, au Levant (Syrie, Liban, Palestine, Jordanie) et au Maghreb (Maroc).',
@@ -523,6 +538,7 @@ export const MEDICAL_THEMES: VocabTheme[] = [
 export const GENERAL_THEMES: VocabTheme[] = [
   {
     id: 'calendrier',
+    ar: 'أَيَّام',
     title: 'Les jours et le temps',
     emoji: '📅',
     note: 'Les mois ont deux séries de noms : au Levant et en Irak, des noms anciens (كَانُونُ الثَّانِي pour janvier) ; en Égypte et au Maghreb, des noms tirés du latin (يَنَايِرُ). Les deux sont compris partout.',
@@ -550,6 +566,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'meteo',
+    ar: 'طَقْس',
     title: 'La météo et les saisons',
     emoji: '🌦️',
     words: words('meteo', [
@@ -576,6 +593,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'vetements',
+    ar: 'ثِيَاب',
     title: 'Les vêtements',
     emoji: '👗',
     words: words('vetements', [
@@ -599,6 +617,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'voyage',
+    ar: 'سَفَر',
     title: 'Transports et voyage',
     emoji: '✈️',
     words: words('voyage', [
@@ -622,6 +641,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'emotions',
+    ar: 'قَلْب',
     title: 'Les émotions',
     emoji: '💫',
     note: 'Les adjectifs prennent ـة au féminin : سَعِيدٌ / سَعِيدَةٌ. Pour dire « tu me manques », on dit أَشْتَاقُ إِلَيْكَ (à un homme) ou إِلَيْكِ (à une femme).',
@@ -647,6 +667,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'verbes',
+    ar: 'فِعْل',
     title: 'Les verbes essentiels',
     emoji: '⚡',
     note: 'Chaque verbe est donné au passé puis au présent, à la 3e personne du masculin singulier (« il… ») : c’est ainsi que les dictionnaires les présentent.',
@@ -679,6 +700,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'contraires',
+    ar: 'ضِدّ',
     title: 'Adjectifs et contraires',
     emoji: '☯️',
     words: words('contraires', [
@@ -702,6 +724,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'nature',
+    ar: 'شَجَر',
     title: 'La nature',
     emoji: '🌿',
     words: words('nature', [
@@ -727,6 +750,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'animaux',
+    ar: 'جَمَل',
     title: 'Les animaux',
     emoji: '🐪',
     note: 'Pour les animaux de la mer, voyez la fiche « Animaux marins » du vocabulaire spécial de Juliette.',
@@ -754,6 +778,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'metiers',
+    ar: 'مِهَن',
     title: 'Les métiers',
     emoji: '💼',
     note: 'Le schème فَعَّالٌ désigne souvent un métier : طَبَّاخٌ (cuisinier, de طَبَخَ « cuisiner »), بَحَّارٌ (marin), طَيَّارٌ (pilote).',
@@ -777,6 +802,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'loisirs',
+    ar: 'هِوَايَة',
     title: 'Les loisirs',
     emoji: '🎨',
     words: words('loisirs', [
@@ -800,6 +826,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'mots-outils',
+    ar: 'مَتَى؟',
     title: 'Questions et mots-outils',
     emoji: '❓',
     words: words('mots-outils', [
@@ -828,6 +855,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'couleurs',
+    ar: 'أَلْوَان',
     title: 'Couleurs',
     emoji: '🎨',
     note: 'Les couleurs de base ont un féminin irrégulier : أَحْمَر → حَمْرَاء (rouge), أَزْرَق → زَرْقَاء (bleu).',
@@ -845,6 +873,7 @@ export const GENERAL_THEMES: VocabTheme[] = [
   },
   {
     id: 'nourriture',
+    ar: 'طَعَام',
     title: 'Nourriture',
     emoji: '🍞',
     words: words('nourriture', [

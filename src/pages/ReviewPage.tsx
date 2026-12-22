@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { Ar } from '../components/Ar'
+import { Medallion } from '../components/Medallion'
 import { ProgressBar } from '../components/ProgressBar'
 import { SpeakButton } from '../components/SpeakButton'
 import { buildSession, deckStats, type ReviewCard } from '../lib/srs'
 import { useProgress, type DeckId } from '../store/progress'
 
-const DECKS: { id: DeckId; title: string; emoji: string; description: string }[] = [
-  { id: 'vocabulaire', title: 'Vocabulaire', emoji: '📚', description: 'Les mots des paliers entamés et des thèmes consultés.' },
-  { id: 'grammaire', title: 'Grammaire', emoji: '📐', description: 'Les questions des paliers et les cartes des fiches de référence.' },
+const DECKS: { id: DeckId; title: string; ar: string; description: string }[] = [
+  { id: 'vocabulaire', title: 'Vocabulaire', ar: 'كَلِمَات', description: 'Les mots des paliers entamés et des thèmes consultés.' },
+  { id: 'grammaire', title: 'Grammaire', ar: 'قَوَاعِد', description: 'Les questions des paliers et les cartes des fiches de référence.' },
 ]
 
 export function ReviewHome() {
@@ -20,7 +21,7 @@ export function ReviewHome() {
         Méthode Leitner : chaque carte réussie monte d’une boîte et revient plus tard (1, 2, 4, 8 puis 16 jours) ; une carte manquée retourne dans la première boîte.
       </p>
       <Link to="/jeux" className="card flex items-center gap-3 border-or-400/40">
-        <span lang="ar" className="font-arabic text-3xl text-or-300">جـ</span>
+        <Medallion text="أَلْعَاب" />
         <div className="flex-1">
           <div className="font-bold">Envie de jouer ?</div>
           <div className="muted text-sm">Racines, formes verbales et mémo des abysses</div>
@@ -31,7 +32,7 @@ export function ReviewHome() {
         return (
           <section key={d.id} className="card space-y-2">
             <div className="flex items-center gap-3">
-              <span className="text-3xl">{d.emoji}</span>
+              <Medallion text={d.ar} />
               <div className="flex-1">
                 <h2 className="font-bold">{d.title}</h2>
                 <p className="muted text-sm">{d.description}</p>
@@ -109,7 +110,7 @@ export function ReviewSession() {
     <div className="space-y-4">
       <Link to="/revisions" className="muted text-sm">← Révisions</Link>
       <div className="flex items-baseline justify-between">
-        <h1 className="text-xl font-extrabold">{deck === 'vocabulaire' ? '📚 Vocabulaire' : '📐 Grammaire'}</h1>
+        <h1 className="text-xl font-extrabold">{deck === 'vocabulaire' ? 'Vocabulaire' : 'Grammaire'}</h1>
         <span className="muted text-sm">{queue.length} restante{queue.length > 1 ? 's' : ''}</span>
       </div>
       <ProgressBar value={total ? 1 - queue.length / total : 1} />

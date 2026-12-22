@@ -11,6 +11,7 @@ export const REFERENCE: RefSheet[] = [
   /* -------------------------------------------------- Racines et formes */
   {
     id: 'racines',
+    ar: 'جُذُور',
     title: 'Racines et formes verbales',
     emoji: '🌳',
     intro: 'Le cœur de la grammaire arabe : presque chaque mot se construit sur une racine de trois consonnes, coulée dans un « schème » (وَزْن) qui en précise le sens.',
@@ -100,6 +101,7 @@ export const REFERENCE: RefSheet[] = [
   /* -------------------------------------------------- Cas */
   {
     id: 'cas',
+    ar: 'إِعْرَاب',
     title: 'Les trois cas (اَلْإِعْرَابُ)',
     emoji: '🎚️',
     intro: 'Trois cas seulement, marqués par la voyelle finale du mot — et souvent muets à l’oral. Une notion contre-intuitive pour un francophone, mais très régulière.',
@@ -164,6 +166,7 @@ export const REFERENCE: RefSheet[] = [
   /* -------------------------------------------------- Conjugaison */
   {
     id: 'conjugaison',
+    ar: 'تَصْرِيف',
     title: 'Conjugaison (avec le duel)',
     emoji: '🔁',
     intro: 'Le verbe arabe a deux grands temps : l’accompli (passé), conjugué par suffixes, et l’inaccompli (présent-futur), conjugué par préfixes et suffixes. Treize personnes, dont trois au duel.',
@@ -236,6 +239,7 @@ export const REFERENCE: RefSheet[] = [
   /* -------------------------------------------------- Article */
   {
     id: 'article',
+    ar: 'أَلْ',
     title: 'L’article et les lettres solaires',
     emoji: '☀️',
     intro: 'Un seul article, ال, invariable — mais une prononciation qui dépend de la lettre qui suit.',
@@ -283,6 +287,7 @@ export const REFERENCE: RefSheet[] = [
   /* -------------------------------------------------- Nombres */
   {
     id: 'nombres',
+    ar: 'أَرْقَام',
     title: 'Les nombres',
     emoji: '🔢',
     intro: 'Les chiffres, les nombres jusqu’à mille, et la célèbre « polarité » des nombres de 3 à 10.',
@@ -350,6 +355,7 @@ export const REFERENCE: RefSheet[] = [
   /* -------------------------------------------------- Expressions */
   {
     id: 'expressions',
+    ar: 'أَمْثَال',
     title: 'Expressions idiomatiques',
     emoji: '💎',
     intro: 'Quelques images et proverbes de l’arabe standard, compris dans tout le monde arabe.',

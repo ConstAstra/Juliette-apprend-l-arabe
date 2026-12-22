@@ -271,8 +271,10 @@ await step('Profils : bascule sans rechargement', async () => {
   await page.getByRole('button', { name: 'Choisir' }).click()
   await page.getByRole('link', { name: 'Accueil' }).click()
   await page.getByRole('heading', { name: /Bienvenue, Juliette/ }).waitFor()
-  const xpText = await page.locator('section').first().textContent()
-  assert(xpText.includes(String(xpBefore)), `XP de Juliette non restaurée (attendu ${xpBefore})`)
+  // L'XP s'affiche dans la carte « Mon élan », sous l'anneau de l'objectif du jour.
+  await page.getByText(`${xpBefore} XP`, { exact: true }).waitFor({ timeout: 5000 }).catch(() => {
+    throw new Error(`XP de Juliette non restaurée (attendu ${xpBefore})`)
+  })
   assert((await page.evaluate(() => window.__marqueur)) === 'sans-rechargement', 'la page a été rechargée')
 })
 

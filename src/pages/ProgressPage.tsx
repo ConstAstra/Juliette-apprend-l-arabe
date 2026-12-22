@@ -1,4 +1,5 @@
 import { ProgressBar } from '../components/ProgressBar'
+import { Seal } from '../components/Seal'
 import { BADGES, tierDone } from '../data/badges'
 import { LETTERS } from '../data/letters'
 import { TIERS } from '../data/tiers'
@@ -53,7 +54,7 @@ export function ProgressPage() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-extrabold">Progrès</h1>
+      <h1 className="text-2xl">Progrès</h1>
 
       <section className="card">
         <div className="flex items-baseline justify-between">
@@ -70,12 +71,12 @@ export function ProgressPage() {
       </section>
 
       <section className="card">
-        <h2 className="mb-2 font-bold">Régularité</h2>
+        <h2 className="titre-orne mb-2 text-lg">Régularité</h2>
         <Calendar activity={progress.activity} />
       </section>
 
       <section>
-        <h2 className="mb-2 font-bold">Badges · {earned.length} / {BADGES.length}</h2>
+        <h2 className="titre-orne mb-2 text-lg">Badges · {earned.length} / {BADGES.length}</h2>
         <div className="grid grid-cols-3 gap-x-2 gap-y-4">
           {BADGES.map((b) => {
             const ok = b.earned(progress)
@@ -98,13 +99,20 @@ export function ProgressPage() {
       </section>
 
       <section className="card">
-        <h2 className="mb-2 font-bold">Paliers</h2>
-        {TIERS.map((t) => (
-          <div key={t.id} className="flex items-center justify-between py-1 text-sm">
-            <span>{t.emoji} {t.level}.{t.order} · {t.title}</span>
-            <span>{tierDone(progress, t.id) ? '✅' : `${(progress.completed[t.id] ?? []).length} sections`}</span>
-          </div>
-        ))}
+        <h2 className="titre-orne mb-2 text-lg">Paliers</h2>
+        <div className="divide-y divide-trait/60">
+          {TIERS.map((t, i) => {
+            const done = tierDone(progress, t.id)
+            const sections = (progress.completed[t.id] ?? []).length
+            return (
+              <div key={t.id} className="flex items-center gap-3 py-2 text-sm">
+                <Seal n={i + 1} state={done ? 'done' : sections ? 'current' : 'todo'} className="size-9 [&_span]:text-base" />
+                <span className="min-w-0 flex-1 truncate">{t.level}.{t.order} · {t.title}</span>
+                <span className={done ? 'text-or-300' : 'muted'}>{done ? 'scellé' : `${sections} section${sections > 1 ? 's' : ''}`}</span>
+              </div>
+            )
+          })}
+        </div>
       </section>
     </div>
   )

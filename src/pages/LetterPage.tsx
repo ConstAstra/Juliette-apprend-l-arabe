@@ -86,7 +86,7 @@ export function LetterPage() {
 
       {tier && (
         <Link to={`/paliers/${tier.id}`} className="btn-soft w-full">
-          {tier.emoji} Étudiée dans le palier {tier.level}.{tier.order} — {tier.title}
+          Étudiée dans le palier {tier.level}.{tier.order} — {tier.title}
         </Link>
       )}
 

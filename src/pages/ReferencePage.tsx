@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { LessonView } from '../components/LessonView'
+import { Medallion } from '../components/Medallion'
 import { REFERENCE, refById } from '../data/reference'
 import { useProgress } from '../store/progress'
 
@@ -13,7 +14,7 @@ export function ReferenceList() {
       <div className="grid gap-2">
         {REFERENCE.map((r) => (
           <Link key={r.id} to={`/fiches/${r.id}`} className="card flex items-center gap-3">
-            <span className="text-3xl">{r.emoji}</span>
+            <Medallion text={r.ar} />
             <div className="flex-1">
               <div className="font-bold">{r.title}</div>
               <div className="muted line-clamp-2 text-sm">{r.intro}</div>
@@ -37,7 +38,10 @@ export function ReferenceSheet() {
   return (
     <div className="space-y-4">
       <Link to="/fiches" className="muted text-sm">← Fiches</Link>
-      <h1 className="text-2xl font-extrabold">{sheet.emoji} {sheet.title}</h1>
+      <div className="flex items-center gap-3">
+        <Medallion text={sheet.ar} size="lg" />
+        <h1 className="text-2xl">{sheet.title}</h1>
+      </div>
       <p className="card border-l-4 border-lueur-400">{sheet.intro}</p>
       {sheet.lessons.map((l) => <LessonView key={l.title} lesson={l} />)}
       <Link to="/revisions/grammaire" className="btn-primary w-full">Réviser ces notions ({sheet.cards.length} cartes)</Link>
