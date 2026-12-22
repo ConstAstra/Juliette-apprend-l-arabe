@@ -31,7 +31,7 @@ function skyFor(hour: number) {
   return ['#080c1c', '#131d40', '#2a3f73']
 }
 
-const Coral = ({ kind, color }: { kind: 0 | 1 | 2; color: string }) =>
+export const Coral = ({ kind, color }: { kind: 0 | 1 | 2; color: string }) =>
   kind === 0 ? (
     <g fill="none" stroke={color} strokeLinecap="round" strokeWidth="5"><path d="M0 0V-20M0-8Q-11-11-12-25M0-14Q10-17 11-31M-12-20-18-27M11-25 18-33M0-18-3-37" /><path d="M0-3V-16" stroke="#fff" strokeOpacity=".35" strokeWidth="1.500" /></g>
   ) : kind === 1 ? (

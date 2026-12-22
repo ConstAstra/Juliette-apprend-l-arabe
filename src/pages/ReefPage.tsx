@@ -1,7 +1,8 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useCallback, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Ar } from '../components/Ar'
 import { Pearl } from '../components/Pearl'
+import { ReefGuide } from '../components/ReefGuide'
 import { ReefScene } from '../components/ReefScene'
 import { SpeakButton } from '../components/SpeakButton'
 import { NextAnimal } from '../components/NextAnimal'
@@ -18,6 +19,15 @@ export function ReefPage() {
   const buy = useProgress((s) => s.buyTreasure)
   const level = useProgress((s) => levelInfo(s.xp).level)
   const rate = useProgress((s) => s.settings.speechRate)
+  // Le guide s'ouvre à la première visite, puis sur demande (/recif?guide=1).
+  const seen = useProgress((s) => s.reefGuideSeen)
+  const markSeen = useProgress((s) => s.markReefGuideSeen)
+  const [params, setParams] = useSearchParams()
+  const guide = !seen || params.has('guide')
+  const closeGuide = useCallback(() => {
+    markSeen()
+    setParams({}, { replace: true })
+  }, [markSeen, setParams])
   const [met, setMet] = useState<SeaAvatar | null>(null)
   const present = AVATARS.filter((a) => a.level <= level).length
 
@@ -28,6 +38,7 @@ export function ReefPage() {
 
   return (
     <div className="space-y-5">
+      {guide && <ReefGuide onClose={closeGuide} />}
       <div className="relative -mx-4 -mt-5">
         <ReefScene deep onAnimal={greet} className="max-h-[40rem] w-full sm:rounded-b-3xl" />
         <div role="status" className="pointer-events-none absolute inset-x-4 top-4">
@@ -45,6 +56,7 @@ export function ReefPage() {
         <div>
           <h1 className="text-2xl">Mon récif</h1>
 <p className="muted text-sm">{present} animaux sur {AVATARS.length}. Chaque niveau en attire un, chaque leçon fait pousser une algue ou un corail.</p>
+          <button type="button" onClick={() => setParams({ guide: '1' }, { replace: true })} className="min-h-11 text-sm text-lueur-300 underline underline-offset-4">Comment ça marche ?</button>
         </div>
         <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-or-400/50 px-3 py-1.5 font-display text-lg text-or-300 tabular-nums"><Pearl className="size-5" /> {pearls}</span>
       </div>
