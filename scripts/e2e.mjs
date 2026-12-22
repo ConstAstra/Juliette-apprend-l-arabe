@@ -486,14 +486,21 @@ aside.push(step('Récif et quêtes : récolte, coffre, trésor conservé', async
   await pg.getByRole('button', { name: /Ouvrir le coffre/ }).click()
   await pg.getByText('Coffre ouvert.').waitFor()
   // 15 au départ, 3 × 5, puis 10 du coffre.
-  assert(await pg.getByRole('link', { name: /Clique ici/ }).isVisible(), 'invitation au guide absente de l’accueil')
-  await pg.getByRole('link', { name: /Mon récif 40/ }).click()
-  // Première visite : le guide s'ouvre, se lit en cinq pages, et ne revient que sur demande.
+  // Le bouton ouvre le guide, lu en cinq pages, puis disparaît partout.
+  const invite = pg.getByRole('link', { name: /Clique ici/ })
+  await invite.click()
   const guide = pg.getByRole('dialog')
   for (let n = 0; n < 4; n++) await guide.getByRole('button', { name: 'Suivant' }).click()
   await guide.getByRole('button', { name: 'Plonger !' }).click()
   await guide.waitFor({ state: 'detached' })
-  await pg.getByRole('link', { name: /Clique ici/ }).click()
+  for (const h of ['/recif', '/avatar', '/']) {
+    await pg.goto(URL_BASE + '#' + h)
+    await pg.getByRole('heading', { level: 1 }).waitFor()
+    assert((await invite.count()) === 0, `le bouton du guide persiste sur ${h}`)
+  }
+  await pg.getByRole('link', { name: /Mon récif 40/ }).waitFor()
+  await pg.goto(URL_BASE + '#/profils')
+  await pg.getByRole('link', { name: /Revoir le guide/ }).click()
   await guide.getByText('Voici ton récif').waitFor()
   await guide.getByRole('button', { name: 'Passer' }).click()
   await guide.waitFor({ state: 'detached' })

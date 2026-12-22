@@ -12,7 +12,6 @@ import { ReefScene } from './ReefScene'
 export function ReefHero() {
   const profile = useActiveProfile()
   const pearls = useProgress((s) => s.pearls)
-  const guideSeen = useProgress((s) => s.reefGuideSeen)
   const moon = moonPhase()
   const sign = sunSign()
   // Le salut suit l'heure : « bonjour » jusqu'à midi, « bonsoir » ensuite.
@@ -27,8 +26,7 @@ export function ReefHero() {
         <Ar as="p" text={greeting} className="lueur-or w-fit text-3xl text-or-300" />
         <h1 className="text-xl">Bienvenue, {profile.name}</h1>
       </div>
-      {/* Sur l’accueil, l’invitation disparaît une fois le guide lu. */}
-      {!guideSeen && <GuideButton className="absolute top-24 left-4" />}
+      <GuideButton className="absolute top-24 left-4" />
       <div className="flex items-center justify-between gap-3 px-4 pt-3">
         <p className="muted text-xs">
           <Ar text={moon.ar} className="text-sm text-or-300" /> {moon.fr}<br />

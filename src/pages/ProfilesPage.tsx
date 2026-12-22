@@ -118,6 +118,8 @@ export function ProfilesPage() {
         <button className="btn-primary w-full" type="submit">Créer et utiliser</button>
       </form>
 
+      <Link to="/recif?guide=1" className="card flex items-center justify-between py-3">Revoir le guide du récif <span className="text-or-400" aria-hidden>›</span></Link>
+
       <section className="card space-y-3">
         <h2 className="font-bold">Réglages de lecture</h2>
         <label className="flex items-center justify-between gap-3">
