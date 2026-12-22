@@ -1,13 +1,11 @@
-import { levelInfo, streak, todayKey, useProgress } from '../store/progress'
-import { ProgressBar } from './ProgressBar'
+import { streak, todayKey, useProgress } from '../store/progress'
+import { NextAnimal } from './NextAnimal'
 
-/** « Mon élan » : l'anneau de l'objectif du jour, le niveau et la série de jours, réunis. */
+/** « Mon élan » : l'anneau de l'objectif du jour, le prochain animal et la série de jours, réunis. */
 export function DailyGoal() {
   const goal = useProgress((s) => s.settings.dailyGoal)
   const today = useProgress((s) => s.activity[todayKey()] ?? 0)
-  const xp = useProgress((s) => s.xp)
   const days = useProgress((s) => streak(s.activity))
-  const lvl = levelInfo(xp)
   const ratio = Math.min(1, today / goal)
   const reached = today >= goal
   const r = 30
@@ -35,18 +33,10 @@ export function DailyGoal() {
           <div className="text-xs tracking-[0.15em] text-lueur-300 uppercase">Objectif du jour</div>
           <div className="font-display text-2xl text-or-300 tabular-nums">{today} / {goal} XP</div>
           <div className="muted text-sm">{reached ? 'Atteint ✦ la nuit vous appartient.' : `Encore ${goal - today} XP pour l’atteindre.`}</div>
+          <div className="muted text-sm tabular-nums">Série : {days} jour{days > 1 ? 's' : ''} d’affilée</div>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3 border-t border-trait/60 pt-3 text-sm">
-        <div>
-          <div className="flex justify-between"><span className="text-or-300">Niveau {lvl.level}</span><span className="muted tabular-nums">{xp} XP</span></div>
-          <ProgressBar value={lvl.ratio} className="mt-1.5" />
-        </div>
-        <div className="text-right">
-          <div className="text-or-300">Série</div>
-          <div className="muted tabular-nums">{days} jour{days > 1 ? 's' : ''} d’affilée</div>
-        </div>
-      </div>
+      <div className="border-t border-trait/60 pt-3"><NextAnimal /></div>
     </div>
   )
 }

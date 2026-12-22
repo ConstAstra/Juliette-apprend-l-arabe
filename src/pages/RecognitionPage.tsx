@@ -6,6 +6,7 @@ import { SpeakButton } from '../components/SpeakButton'
 import { LETTERS } from '../data/letters'
 import type { Letter } from '../data/types'
 import { FORM_LABELS, letterForm, shuffle, type FormName } from '../lib/arabic'
+import { answered } from '../lib/feedback'
 import { useProgress } from '../store/progress'
 
 const FORMS = Object.keys(FORM_LABELS) as FormName[]
@@ -69,6 +70,7 @@ export function RecognitionPage() {
   const answer = (l: Letter) => {
     if (picked) return
     setPicked(l.id)
+    answered(l.id === q.letter.id)
     if (l.id === q.letter.id) setScore((s) => s + 1)
   }
 
@@ -127,7 +129,7 @@ export function RecognitionPage() {
 
       {picked && (
         <div className="flex items-center justify-between gap-3">
-          <p>{picked === q.letter.id ? '✅ Bravo !' : `❌ C’était ${q.letter.name}.`}</p>
+          <p>{picked === q.letter.id ? '✓ Bravo !' : `✗ C’était ${q.letter.name}.`}</p>
           <button className="btn-primary" onClick={nextQuestion}>
             {index + 1 === questions.length ? 'Résultat' : 'Suivant →'}
           </button>

@@ -25,14 +25,17 @@ page.on('console', (m) => m.type() === 'error' && !/fonts\.g|ERR_|net::/.test(m.
 
 let failures = 0
 async function step(name, fn) {
+  const start = Date.now()
   try {
     await fn()
-    console.log(`✓ ${name}`)
+    console.log(`✓ ${name} (${((Date.now() - start) / 1000).toFixed(1)} s)`)
   } catch (e) {
     failures++
     console.log(`✗ ${name}\n  ${e.message.split('\n')[0]}`)
   }
 }
+// Parcours autonomes (contexte de navigateur à part) : lancés en parallèle, attendus à la fin.
+const aside = []
 const assert = (cond, msg) => { if (!cond) throw new Error(msg) }
 const noHorizontalScroll = async () => {
   const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth])
@@ -64,7 +67,7 @@ await step('Expression du jour, lune et carnet', async () => {
   await shot('33-carnet')
 })
 
-await step('Leçon du jour : dix minutes, du début au bilan', async () => {
+aside.push(step('Leçon du jour : dix minutes, du début au bilan', async () => {
   const ctx = await browser.newContext({ ...iphone, locale: 'fr-FR' })
   const pg = await ctx.newPage()
   pg.on('pageerror', (e) => errors.push(e.message))
@@ -105,7 +108,7 @@ await step('Leçon du jour : dix minutes, du début au bilan', async () => {
   await pg.getByText('1 / 39 leçons').waitFor()
   await pg.screenshot({ path: join(SHOTS, '40-parcours.png') })
   await ctx.close()
-})
+}))
 
 await step('Alphabet : 28 lettres et formes médianes', async () => {
   await go('/alphabet')
@@ -271,8 +274,8 @@ await step('Profils : bascule sans rechargement', async () => {
   await page.getByRole('button', { name: 'Choisir' }).click()
   await page.getByRole('link', { name: 'Accueil' }).click()
   await page.getByRole('heading', { name: /Bienvenue, Juliette/ }).waitFor()
-  // L'XP s'affiche dans la carte « Mon élan », sous l'anneau de l'objectif du jour.
-  await page.getByText(`${xpBefore} XP`, { exact: true }).waitFor({ timeout: 5000 }).catch(() => {
+  await go('/progres')
+  await page.getByText(`${xpBefore} XP au total`, { exact: true }).waitFor({ timeout: 5000 }).catch(() => {
     throw new Error(`XP de Juliette non restaurée (attendu ${xpBefore})`)
   })
   assert((await page.evaluate(() => window.__marqueur)) === 'sans-rechargement', 'la page a été rechargée')
@@ -305,7 +308,7 @@ await step('Avatar : notification de déblocage au passage de niveau', async () 
   await shot('11-deblocage')
 })
 
-await step('Migration des anciens profils (avatar emoji)', async () => {
+aside.push(step('Migration des anciens profils (avatar emoji)', async () => {
   const ctx = await browser.newContext({ ...iphone, locale: 'fr-FR' })
   const pg = await ctx.newPage()
   await pg.addInitScript(() => {
@@ -319,9 +322,9 @@ await step('Migration des anciens profils (avatar emoji)', async () => {
   const profiles = await pg.evaluate(() => JSON.parse(localStorage.getItem('jaa-profils')).state.profiles)
   assert(profiles[0].avatar === 'dauphin' && profiles[1].avatar === 'dauphin' && profiles[1].color === 'lagon', JSON.stringify(profiles))
   await ctx.close()
-})
+}))
 
-await step('Mise à jour : une ancienne progression est conservée', async () => {
+aside.push(step('Mise à jour : une ancienne progression est conservée', async () => {
   const ctx = await browser.newContext({ ...iphone, locale: 'fr-FR' })
   const pg = await ctx.newPage()
   await pg.addInitScript(() => {
@@ -342,10 +345,12 @@ await step('Mise à jour : une ancienne progression est conservée', async () =>
   await pg.getByText(/Réviser \d+ carte/).first().waitFor()
   await pg.goto(URL_BASE + '#/jeux')
   await pg.getByText('Le chasseur de racines').waitFor()
+  await pg.goto(URL_BASE + '#/recif')
+  await pg.getByRole('button', { name: 'Poser l’étoile de mer pour 10 perles' }).waitFor()
   await ctx.close()
-})
+}))
 
-await step('Cérémonie : un palier se scelle', async () => {
+aside.push(step('Cérémonie : un palier se scelle', async () => {
   const ctx = await browser.newContext({ ...iphone, locale: 'fr-FR' })
   const pg = await ctx.newPage()
   await pg.addInitScript(() => {
@@ -369,7 +374,7 @@ await step('Cérémonie : un palier se scelle', async () => {
   await pg.getByText(/62 \/ 30 XP/).waitFor()
   await pg.screenshot({ path: join(SHOTS, '26-objectif.png') })
   await ctx.close()
-})
+}))
 
 await step('Révisions Leitner : vocabulaire et grammaire séparés', async () => {
   await go('/revisions')
@@ -460,6 +465,40 @@ await step('Jeux : racines, formes et mémo', async () => {
   await shot('24-memo')
 })
 
+aside.push(step('Récif et quêtes : récolte, coffre, trésor conservé', async () => {
+  const ctx = await browser.newContext({ ...iphone, locale: 'fr-FR', reducedMotion: 'reduce' }) // les boutons à récolter palpitent
+  const pg = await ctx.newPage()
+  pg.on('pageerror', (e) => errors.push(e.stack ?? e.message))
+  await pg.addInitScript(() => {
+    if (localStorage.getItem('jaa-progression-juliette')) return
+    const d = new Date()
+    const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    // Toutes les quêtes possibles sont accomplies, quelle que soit la date du test.
+    localStorage.setItem('jaa-progression-juliette', JSON.stringify({
+      state: { xp: 700, activity: { [day]: 60 }, daily: { date: day, counts: { lecon: 1, reussite: 15, jeu: 1, combo: 5, ecoute: 8 }, claimed: [] } },
+      version: 1,
+    }))
+  })
+  await pg.goto(URL_BASE)
+  const harvest = pg.getByRole('button', { name: /^Récolter 5 perles/ })
+  assert((await harvest.count()) === 3, 'trois quêtes récoltables attendues')
+  for (let n = 3; n > 0; n--) await harvest.first().click()
+  await pg.getByRole('button', { name: /Ouvrir le coffre/ }).click()
+  await pg.getByText('Coffre ouvert.').waitFor()
+  // 15 au départ, 3 × 5, puis 10 du coffre.
+  await pg.getByRole('link', { name: /Mon récif 40/ }).click()
+  await pg.getByRole('button', { name: 'Saluer le dauphin' }).dispatchEvent('click')
+  await pg.getByRole('status').getByText('dulfīn').waitFor()
+  await pg.getByRole('button', { name: 'Poser l’étoile de mer pour 10 perles' }).click()
+  await pg.reload()
+  await pg.getByText('dans le récif').waitFor()
+  const state = await pg.evaluate(() => JSON.parse(localStorage.getItem('jaa-progression-juliette')).state)
+  assert(state.pearls === 30 && state.reef.includes('etoile'), `perles : ${state.pearls}, récif : ${state.reef}`)
+  const [sw, iw] = await pg.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth])
+  assert(sw <= iw, `défilement horizontal : ${sw} > ${iw}`)
+  await ctx.close()
+}))
+
 await step('Onglet « Plus » et progrès', async () => {
   await go('/plus')
   await page.getByText('Fiches de référence').waitFor()
@@ -468,6 +507,8 @@ await step('Onglet « Plus » et progrès', async () => {
   await noHorizontalScroll()
   await shot('14-progres')
 })
+
+await Promise.all(aside)
 
 if (errors.length) {
   failures++

@@ -3,6 +3,7 @@ import { useEffect, type ComponentType } from 'react'
 import { useActiveProfile } from '../store/profiles'
 import { levelInfo, streak, useProgress } from '../store/progress'
 import { Avatar } from './Avatar'
+import { BurstLayer } from './BurstLayer'
 import { IconArch, IconAstrolabe, IconCards, IconCrescent, IconFlame, IconHourglass, IconStar8 } from './Icons'
 import { Plankton } from './Plankton'
 import { UnlockToast } from './UnlockToast'
@@ -17,7 +18,7 @@ const NAV: { to: string; label: string; Icon: ComponentType<{ className?: string
 ]
 
 // Pages regroupées sous l'onglet « Plus ».
-const UNDER_MORE = ['/vocabulaire', '/fiches', '/test-niveau', '/progres', '/profils', '/avatar', '/bibliotheque', '/histoire', '/jeux', '/expressions', '/favoris', '/alphabet']
+const UNDER_MORE = ['/vocabulaire', '/fiches', '/test-niveau', '/progres', '/profils', '/avatar', '/bibliotheque', '/histoire', '/jeux', '/expressions', '/favoris', '/alphabet', '/recif']
 
 export function Layout() {
   const profile = useActiveProfile()
@@ -40,7 +41,7 @@ export function Layout() {
             <span lang="ar" dir="rtl" className="lueur-or font-arabic text-3xl leading-none text-or-400">ع</span>
             <span className="truncate font-display text-lg tracking-wide text-or-300">Juliette apprend l’arabe</span>
           </Link>
-          <span className="flex items-center gap-1 text-sm text-parchemin" title="Série de jours">
+          <span className="flex items-center gap-1 text-sm text-parchemin" title="Série de jours (une nuit de repos par semaine est pardonnée)">
             <IconFlame className="size-4 text-or-400" /> {streak(activity)}
           </span>
           <span className="relative flex items-center gap-1 text-sm text-parchemin" title="Niveau">
@@ -58,6 +59,7 @@ export function Layout() {
       </main>
 
       <UnlockToast />
+      <BurstLayer />
 
       <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-20 border-t border-trait/70 bg-nuit/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
         <ul className="mx-auto grid max-w-3xl grid-cols-5">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Ar } from '../components/Ar'
 import { Avatar } from '../components/Avatar'
+import { SeaAnimal } from '../components/SeaAnimal'
 import { SpeakButton } from '../components/SpeakButton'
 import { AVATARS, AVATAR_COLORS, avatarById } from '../data/avatars'
 import { useActiveProfile, useProfiles } from '../store/profiles'
@@ -17,7 +18,7 @@ export function AvatarPage() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-extrabold">Mon avatar</h1>
+      <h1 className="text-2xl ">Mon avatar</h1>
 
       <section className="card flex items-center gap-4 bg-gradient-to-b from-lueur-600/20 to-abysse">
         <Avatar profile={profile} size="lg" />
@@ -72,14 +73,14 @@ export function AvatarPage() {
                 aria-label={open ? `Choisir ${a.fr}` : `${a.fr} : se débloque au niveau ${a.level}`}
                 className={`card flex flex-col items-center gap-1 p-2 ${chosen ? 'ring-2 ring-or-400' : ''}`}
               >
-                <span className={`text-4xl ${open ? '' : 'opacity-25 grayscale'}`}>{a.emoji}</span>
+                <SeaAnimal id={a.id} silhouette={!open} className="w-16" />
                 {open ? (
                   <>
                     <Ar text={a.ar} className="text-base leading-tight" />
                     <span className="muted text-xs">{a.fr.replace(/ \(.*\)$/, '')}</span>
                   </>
                 ) : (
-                  <span className="muted text-xs font-semibold">🔒 Niveau {a.level}</span>
+                  <span className="muted text-xs font-semibold">Niveau {a.level}</span>
                 )}
               </button>
             )
@@ -87,7 +88,7 @@ export function AvatarPage() {
         </div>
       </section>
 
-      <Link to="/profils" className="btn-soft w-full">👥 Profils et réglages</Link>
+      <Link to="/profils" className="btn-soft w-full">Profils et réglages</Link>
     </div>
   )
 }

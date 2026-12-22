@@ -132,7 +132,7 @@ export function StoryTab({ tier }: { tier: Tier }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-bold">{tier.story.title}</h3>
         <div className="flex gap-2">
-          <button className="btn-soft" onClick={() => speak(tier.story.lines.map((l) => l.ar).join(' '), rate)}>🔊 Tout lire</button>
+          <button className="btn-soft" onClick={() => speak(tier.story.lines.map((l) => l.ar).join(' '), rate)}>Tout lire</button>
           <button className="btn-soft" onClick={() => setShowFr((v) => !v)}>{showFr ? 'Masquer' : 'Traduire'}</button>
         </div>
       </div>

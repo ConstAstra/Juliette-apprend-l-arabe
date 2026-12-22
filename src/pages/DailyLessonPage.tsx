@@ -8,9 +8,10 @@ import { SpeakButton } from '../components/SpeakButton'
 import { letterById } from '../data/letters'
 import { FORM_LABELS, letterForm, shuffle, type FormName } from '../lib/arabic'
 import { DAILY_LESSONS, dailyLessonById, type DailyLesson } from '../lib/dailyLessons'
+import { answered, rewarded } from '../lib/feedback'
 import { speak } from '../lib/speech'
 import { deckCards, type ReviewCard } from '../lib/srs'
-import { todayKey, useProgress } from '../store/progress'
+import { LESSON_PEARLS, todayKey, useProgress } from '../store/progress'
 
 type StepId = 'echauffement' | 'lettre' | 'mots' | 'grammaire' | 'ecoute' | 'defi' | 'fin'
 
@@ -38,7 +39,7 @@ function Choice({ options, answer, onDone }: { options: { id: string; label: Rea
         {options.map((o) => {
           const state = !picked ? 'hover:border-or-400/60' : o.id === answer ? 'border-lueur-400 bg-lueur-600/20' : o.id === picked ? 'border-grenat bg-grenat/10' : 'opacity-40'
           return (
-            <button key={o.id} disabled={!!picked} onClick={() => setPicked(o.id)} className={`card min-h-12 text-left transition ${state}`}>
+            <button key={o.id} disabled={!!picked} onClick={() => { setPicked(o.id); answered(o.id === answer) }} className={`card min-h-12 text-left transition ${state}`}>
               {o.label}
             </button>
           )
@@ -61,6 +62,7 @@ function Warmup({ cards, onDone }: { cards: ReviewCard[]; onDone: () => void }) 
   const card = cards[i]
   const answer = (ok: boolean) => {
     review('vocabulaire', card.id, ok)
+    answered(ok)
     setOpen(false)
     if (i + 1 === cards.length) onDone()
     else setI(i + 1)
@@ -282,7 +284,9 @@ export function DailyLessonPage() {
           onDone={(correct) => {
             const total = score + correct
             setScore(total)
+            const first = !useProgress.getState().dailyDone[lesson.id]
             complete(lesson.id, total)
+            if (first) rewarded(`+${LESSON_PEARLS} perles`)
             next()
           }}
         />

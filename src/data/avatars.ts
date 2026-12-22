@@ -1,7 +1,8 @@
-/** Avatars : des animaux marins, avec leur nom arabe, débloqués au fil des niveaux. */
+/** Avatars : des animaux marins, avec leur nom arabe, un nouveau à chaque niveau jusqu'au vingtième (dessins dans SeaAnimal). */
 export interface SeaAvatar {
   id: string
-  emoji: string
+  /** Ancien avatar emoji, conservé pour migrer les profils de la première version. */
+  emoji?: string
   ar: string
   tr: string
   fr: string
@@ -21,8 +22,18 @@ export const AVATARS: SeaAvatar[] = [
   { id: 'crevette', emoji: '🦐', ar: 'رُوبْيَانٌ', tr: 'rūbyān', fr: 'la crevette', level: 6 },
   { id: 'homard', emoji: '🦞', ar: 'جَرَادُ الْبَحْرِ', tr: 'jarādu l-baḥr', fr: 'le homard (« sauterelle de mer »)', level: 7 },
   { id: 'requin', emoji: '🦈', ar: 'قِرْشٌ', tr: 'qirsh', fr: 'le requin', level: 8 },
+  { id: 'hippocampe', ar: 'فَرَسُ الْبَحْرِ', tr: 'farasu l-baḥr', fr: 'l’hippocampe (« cheval de mer »)', level: 9 },
   { id: 'baleine', emoji: '🐋', ar: 'حُوتٌ', tr: 'ḥūt', fr: 'la baleine', level: 10 },
+  { id: 'meduse', ar: 'قِنْدِيلُ الْبَحْرِ', tr: 'qindīlu l-baḥr', fr: 'la méduse (« lanterne de mer »)', level: 11 },
   { id: 'baleine-bleue', emoji: '🐳', ar: 'اَلْحُوتُ الْأَزْرَقُ', tr: 'al-ḥūtu l-azraq', fr: 'la baleine bleue', level: 12 },
+  { id: 'globe', ar: 'اَلسَّمَكَةُ الْمُنْتَفِخَةُ', tr: 'as-samakatu l-muntafikha', fr: 'le poisson-globe (« poisson gonflé »)', level: 13 },
+  { id: 'raie', ar: 'شِفْنِينٌ', tr: 'shifnīn', fr: 'la raie', level: 14 },
+  { id: 'espadon', ar: 'أَبُو سَيْفٍ', tr: 'abū sayf', fr: 'l’espadon (« père de l’épée »)', level: 15 },
+  { id: 'clown', ar: 'سَمَكَةُ الْمُهَرِّجِ', tr: 'samakatu l-muharrij', fr: 'le poisson-clown', level: 16 },
+  { id: 'manchot', ar: 'بِطْرِيقٌ', tr: 'biṭrīq', fr: 'le manchot', level: 17 },
+  { id: 'orque', ar: 'اَلْحُوتُ الْقَاتِلُ', tr: 'al-ḥūtu l-qātil', fr: 'l’orque (« baleine tueuse »)', level: 18 },
+  { id: 'narval', ar: 'كَرْكَدَنُّ الْبَحْرِ', tr: 'karkadannu l-baḥr', fr: 'le narval (« rhinocéros de mer »)', level: 19 },
+  { id: 'dugong', ar: 'عَرُوسُ الْبَحْرِ', tr: 'ʿarūsu l-baḥr', fr: 'le dugong (« fiancée de la mer »)', level: 20 },
 ]
 
 export const AVATAR_COLORS = [

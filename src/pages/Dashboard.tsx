@@ -1,24 +1,20 @@
 import { Link } from 'react-router-dom'
-import { Ar } from '../components/Ar'
 import { DailyExpression } from '../components/DailyExpression'
 import { DailyGoal } from '../components/DailyGoal'
 import { Medallion } from '../components/Medallion'
-import { Moon } from '../components/Moon'
 import { NightWord } from '../components/NightWord'
+import { Quests } from '../components/Quests'
+import { ReefHero } from '../components/ReefHero'
 import { TodayLesson } from '../components/TodayLesson'
 import { LETTERS } from '../data/letters'
 import { deckStats } from '../lib/srs'
-import { useActiveProfile } from '../store/profiles'
 import { useProgress } from '../store/progress'
 
 export function Dashboard() {
-  const profile = useActiveProfile()
   const progress = useProgress()
   const seen = Object.keys(progress.seenLetters).length
   const dueToday = deckStats('vocabulaire', progress).today + deckStats('grammaire', progress).today
   const favorites = Object.keys(progress.favorites).length
-  // Le salut suit l'heure : « bonjour » jusqu'à midi, « bonsoir » ensuite.
-  const greeting = new Date().getHours() < 12 ? 'صَبَاحُ الْخَيْرِ' : 'مَسَاءُ الْخَيْرِ'
 
   const tiles = [
     { to: '/alphabet', ar: 'أَبْجَد', title: 'Alphabet', sub: `${seen} / ${LETTERS.length} lettres` },
@@ -34,13 +30,11 @@ export function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <section className="pt-2 text-center">
-        <Ar as="p" text={`${greeting}${profile.name === 'Juliette' ? ' يَا جُولْيِيت' : ''}`} className="lueur-or text-4xl text-or-300" />
-        <h1 className="mt-1 text-2xl">Bienvenue, {profile.name}</h1>
-        <div className="mt-3"><Moon /></div>
-      </section>
+      <ReefHero />
 
       <TodayLesson />
+
+      <Quests />
 
       <section className="card">
         <DailyGoal />
