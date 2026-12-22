@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Medallion } from '../components/Medallion'
 import { PhraseRow } from '../components/PhraseRow'
 import { TIERS } from '../data/tiers'
 import { normalizeArabic } from '../lib/arabic'
@@ -10,13 +11,13 @@ import { useProgress } from '../store/progress'
 function ThemeCard({ theme }: { theme: VocabTheme }) {
   const seen = useProgress((s) => s.seenThemes[theme.id])
   return (
-    <Link to={`/vocabulaire/${theme.id}`} className="card flex items-center gap-3">
-      <span className="text-3xl">{theme.emoji}</span>
-      <div className="flex-1">
-        <div className="font-bold">{theme.title}</div>
-        <div className="muted text-sm">{theme.words.length} mots</div>
+    <Link to={`/vocabulaire/${theme.id}`} className="card flex flex-col items-start gap-2 p-3 transition hover:border-or-400/60">
+      <div className="flex w-full items-start justify-between">
+        <Medallion text={theme.ar} />
+        {seen && <span className="text-xs text-lueur-400" aria-label="consultée">✓</span>}
       </div>
-      {seen && <span className="text-lueur-400" aria-label="consulté">✓</span>}
+      <div className="font-bold leading-tight">{theme.title}</div>
+      <div className="muted text-xs">{theme.words.length} mots</div>
     </Link>
   )
 }
@@ -81,22 +82,22 @@ export function VocabularyPage() {
         </section>
       )}
       <section className="rounded-3xl border border-lueur-400/30 bg-gradient-to-br from-lueur-600/35 to-abysse p-4">
-        <h2 className="text-lg font-extrabold">✨ Le vocabulaire spécial de Juliette</h2>
+        <h2 className="text-lg text-or-300">Le vocabulaire spécial de Juliette</h2>
         <p className="mb-3 text-sm opacity-90">La mer et la plongée, la voile et le vélo, les cocktails, les crêpes et le fromage, les livres, les jeux de société et les étoiles.</p>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {JULIETTE_THEMES.map((t) => <ThemeCard key={t.id} theme={t} />)}
         </div>
       </section>
       <section className="rounded-3xl border border-or-400/30 bg-gradient-to-br from-or-600/25 to-abysse p-4">
-        <h2 className="text-lg font-extrabold">🩺 Comprendre ses patients</h2>
+        <h2 className="text-lg text-or-300">Comprendre ses patients</h2>
         <p className="mb-3 text-sm opacity-90">Le vocabulaire de la docteure Juliette : le corps, les maux, les maladies, la consultation, et les plaintes telles qu’on les entend en dialecte.</p>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {MEDICAL_THEMES.map((t) => <ThemeCard key={t.id} theme={t} />)}
         </div>
       </section>
       <section>
-        <h2 className="mb-2 text-lg font-bold">Thèmes généraux</h2>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <h2 className="titre-orne mb-2 text-lg">Thèmes généraux</h2>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {GENERAL_THEMES.map((t) => <ThemeCard key={t.id} theme={t} />)}
         </div>
       </section>

@@ -4,6 +4,7 @@ import { Ar } from '../components/Ar'
 import { PhraseRow } from '../components/PhraseRow'
 import { SpeakButton } from '../components/SpeakButton'
 import { Dialogue } from '../components/Dialogue'
+import { Medallion } from '../components/Medallion'
 import { ZodiacFinder } from '../components/ZodiacFinder'
 import { JULIETTE_THEMES, MEDICAL_THEMES, themeById } from '../data/vocabulary'
 import { useProgress } from '../store/progress'
@@ -29,7 +30,10 @@ export function ThemePage() {
       <header>
         {special && <div className="text-xs font-bold tracking-wide text-lueur-400 uppercase">Le vocabulaire spécial de Juliette</div>}
         {medical && <div className="text-xs font-bold tracking-wide text-lueur-400 uppercase">Comprendre ses patients</div>}
-        <h1 className="text-2xl font-extrabold">{theme.emoji} {theme.title}</h1>
+        <div className="mt-1 flex items-center gap-3">
+          <Medallion text={theme.ar} size="lg" />
+          <h1 className="text-2xl">{theme.title}</h1>
+        </div>
       </header>
       {theme.note && <p className="card border-l-4 border-lueur-400 text-sm">{theme.note}</p>}
       {theme.id === 'signes-zodiaque' && <ZodiacFinder />}
